@@ -21,6 +21,21 @@
 - hatca.cvcec.org – CVCEC/hatca
 - trienlam.cvcec.org – CVCEC/trien-lam-em-hoc-tieng-viet
 - mau.cvcec.org – CVCEC/mau-chung (bộ mẫu chung)
+- CVCEC/vietclass-app (Private): ứng dụng điện thoại riêng cho người học. TẠM DỪNG từ 29-11-2026 để kiện toàn website trước; chưa làm gì trong kho này khi CVCEC chưa giao.
+
+## Khung website (CVCEC duyệt 29-11-2026)
+- Bản định hướng: https://claude.ai/artifact/4E1LA652NwPT47mvC4XRHn · bản mẫu giao diện: https://claude.ai/artifact/FuLRb7gWsSGpreMZJoCLSN.
+- Cổng có 3 cửa vào: "Chơi và học" (/hoc-tap/, Làng học tập Trâu Con, dưới 15 tuổi) · "Học theo bậc" (/lo-trinh/, từ 15 tuổi) · "Văn hoá Việt" (/van-hoa/: Triển lãm và lối tắt tới Ẩm thực Việt, Hát cùng Trâu Con, Truyện cổ tích, Khám phá Việt Nam – các góc này vẫn thuộc Làng, không vào Lộ trình).
+- Menu trên của cổng: Trang chủ · Chơi và học · Học theo bậc · Văn hoá Việt · Hoạt động · Triển lãm · Guide book (+ tài khoản, VI/EN). Trang chủ: câu "Hôm nay bạn muốn làm gì?", nút "Học tiếp" (khoá cvcec-hoc-tiep), 3 thẻ cửa, phần Giới thiệu và phần Tin tức (3 tin mới nhất). Trang /gioi-thieu/, /tin-tuc/, /chung-tay/, /giao-vien/ giữ nguyên, có link ở chân trang. Không bỏ Tin tức, Triển lãm.
+- Guide book (/guide-book/, VI "Sổ tay học tập"): mọi hướng dẫn học tập gom về đây, 7 chương (#bat-dau, #cach-choi, #hai-con-duong, #sao-on-tap, #cha-me-thay-co, #thiet-bi, #rieng-tu); mỗi loại trò một thẻ có id (ví dụ #xep-cau). Trong bài chỉ để nút "?" mở đúng thẻ, cùng tab. Chỉ chuyển chỗ hướng dẫn đã có, không viết thêm hướng dẫn giáo viên.
+- Điện thoại: thanh 4 nút ở đáy (3 cửa + Guide book), ẩn khi đang học trong khung.
+
+## Gamification, ít chữ (CVCEC duyệt 29-11-2026)
+- Mọi bài theo một vòng 5 bước: Nghe câu mục tiêu ("Mình làm được…", có nút loa) → Xem mẫu (hình động 2 giây) → Chơi 3–5 lượt ("Đúng rồi!" / "Thử lại nhé", gợi ý theo loại lỗi) → Sao 1–3 và quà văn hoá → "Bài tiếp" hoặc "Ôn lại" khi dưới 80%.
+- Màn bài tối đa khoảng 7 chữ hướng dẫn; còn lại dùng biểu tượng của bộ mẫu, hình động mẫu, nút loa. Ở EN dòng chữ ngắn đó là tiếng Anh.
+- Phần thưởng: sao; bưu thiếp văn hoá (món ăn, lễ Tết, ca dao); ngôi làng Trâu Con lớn dần; "tuần học" (ví dụ 3/3 ngày, có ngày nghỉ không bị phạt) thay cho chuỗi ngày học; huy hiệu bậc cho 15+ ("tham chiếu", không gọi chứng chỉ).
+- Không làm: chuỗi ngày gây áp lực, tim/mạng, tiền ảo, mua trong ứng dụng, bảng xếp hạng bật sẵn. Thước đo chính là ngưỡng thành thạo 80% và ôn theo mốc 1–3–7–21 ngày, không phải XP.
+- Trẻ dưới 15 tuổi: tranh to, nhân vật, âm vui. Người lớn: cùng vòng học nhưng gọn, hiện câu "Mình làm được…" và tiến độ 4 kỹ năng, không trẻ con hoá.
 
 ## Phong cách "Làng Trâu Con"
 - Làng quê Việt kiểu sách tranh phẳng; thẻ trắng bo góc lớn; nút viên thuốc; chữ tròn, đậm.
@@ -51,7 +66,8 @@
   - "Lộ trình theo khung năng lực" cho người học từ 15 tuổi: tab riêng của cổng (/lo-trinh/), xương sống là sách "Vui học tiếng Việt" Quyển 1–2. Chỉ góc này có nhom: "lo-trinh" trong TTV_DANH_SACH (Ẩm thực Việt/venhaem đã chuyển sang Làng từ 29-11-2026). Sẽ mở rộng luyện nghe hội thoại, viết văn xuôi, chính tả, ngữ pháp nâng cao theo sườn Quyển 1–2 (soạn mẫu, duyệt rồi mới làm tiếp).
   - Triển lãm xem công khai, đứng cuối, ngoài hai nhóm.
 - Lộ trình đối chiếu Khung năng lực tiếng Việt dùng cho người nước ngoài (TT 17/2015/TT-BGDĐT): Bậc 0 Làm quen (chặng riêng của trường), Sơ cấp Bậc 1–2, Trung cấp Bậc 3–4, Cao cấp Bậc 5 (thêm 26-11-2026; bài Bậc 3–5 mới do CVCEC biên soạn, soạn mẫu, duyệt rồi mới làm tiếp). Ghi "tham chiếu", không gọi là chứng chỉ hay "đạt chuẩn".
-- Nguồn: v1/ttv-lo-trinh.js trong kho mau-chung (`TTV_LO_TRINH`): các bậc, câu "Mình làm được…" cho Nghe, Nói, Đọc, Viết. Tab Lộ trình chỉ dùng nhãn bài của vuihoc; nhãn của các góc trong Làng giữ lại trong tệp nhưng không hiện cho trẻ. KHÔNG trộn bài của các góc Làng học tập vào Lộ trình 15+ (CVCEC nhắc 26-11-2026). Lộ trình chỉ gồm Vui học tiếng Việt và các bài CVCEC phát triển mới (ngữ pháp, viết văn, viết thơ vè, luyện nghe) đến Bậc 5.
+- Nguồn: v1/ttv-lo-trinh.js trong kho mau-chung (`TTV_LO_TRINH`): các bậc, câu "Mình làm được…" cho Nghe, Nói, Đọc, Viết. Tab Lộ trình chỉ dùng nhãn bài của vuihoc; nhãn của các góc trong Làng giữ lại trong tệp nhưng không hiện cho trẻ. KHÔNG trộn bài của các góc Làng học tập vào Lộ trình 15+ (CVCEC nhắc 26-11-2026). Lộ trình chỉ gồm Vui học tiếng Việt, tuyến "Ngữ pháp vui" và các bài CVCEC phát triển mới (viết văn, viết thơ vè, luyện nghe) đến Bậc 5.
+- Tuyến "Ngữ pháp vui" (CVCEC duyệt 29-11-2026): 36 bài, 6 điểm ngữ pháp mỗi bậc từ Bậc 0 đến Bậc 5 (danh sách trong bản định hướng), mỗi bài một trò chơi 3–5 phút theo vòng học 5 bước. Thứ tự tham chiếu sách ngữ pháp tiếng Việt cho người nước ngoài (Binh Ngo, Vietnamese: An Essential Grammar; Tri C. Tran, Essential Vietnamese Grammar); ví dụ, trò chơi, giải thích do CVCEC tự soạn, không chép sách. Mã bài np-b<bậc>-<tên> (bài mẫu: np-b1-co-khong, "Có … không?"), thêm vào TTV_LO_TRINH. Làm bài mẫu trước, duyệt rồi mới làm tiếp; Bậc 3–5 soạn mẫu, duyệt rồi mới làm tiếp. Nơi đặt tuyến chưa quyết.
 - "Góc học tập của em" có hai loại: dưới 15 tuổi xem sao theo góc của Làng; 15+ xem tiến độ theo bậc và 4 kỹ năng của Lộ trình. Chọn theo nhóm tuổi trong hồ sơ; nhóm 13–17 tự chọn trên trang (lưu trên máy).
 - Nhóm người học dùng chung mã: "5-8", "9-14", "nguoi-lon".
 - Bậc 0–2 có lời hướng dẫn tiếng Anh (nút VI/EN), Bậc 3 trở đi giảm dần.
