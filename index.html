@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/bai.css">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="js/canh-tap-the.js" defer></script>
+<script src="js/song-ngu.js"></script>
 <script src="data/lensau/danh-sach.js"></script>
 <script src="data/lentam/danh-sach.js"></script>
 <style>
@@ -45,11 +46,11 @@
 
 <header class="ttv-canh bh-dau">
   <div class="bh-dau-trong">
-    <img src="assets/trau-wave.png" alt="Trâu Con vẫy tay chào">
+    <img src="assets/trau-wave.png" alt="Trâu Con vẫy tay chào" data-en-alt="Trâu Con waving hello">
     <div class="bh-dau-chu">
-      <span class="bh-nhan">Nâng cao · Lời thơ xưa – bài học nay</span>
-      <h1 class="ttv-tieu-de">Bài học cuộc sống</h1>
-      <p class="bh-phu">Học làm người qua thơ của Tản Đà</p>
+      <span class="bh-nhan" data-en="Advanced · Old poems, lessons for today">Nâng cao · Lời thơ xưa – bài học nay</span>
+      <h1 class="ttv-tieu-de" data-en="Life Lessons">Bài học cuộc sống</h1>
+      <p class="bh-phu" data-en="Learning to be a good person through the poems of Tản Đà">Học làm người qua thơ của Tản Đà</p>
     </div>
   </div>
 </header>
@@ -57,37 +58,37 @@
 <main data-ttv-nen="don-gian">
   <div class="bh-khung">
     <section class="ttv-the gt" aria-labelledby="t-gt">
-      <div class="chon-bai" role="tablist" aria-label="Chọn bài thơ">
-        <button type="button" role="tab" data-bai="lensau" aria-selected="true">Lên Sáu</button>
-        <button type="button" role="tab" data-bai="lentam" aria-selected="false">Lên Tám</button>
+      <div class="chon-bai" role="tablist" aria-label="Chọn bài thơ" data-en-aria-label="Choose a poem">
+        <button type="button" role="tab" data-bai="lensau" aria-selected="true" lang="vi">Lên Sáu</button>
+        <button type="button" role="tab" data-bai="lentam" aria-selected="false" lang="vi">Lên Tám</button>
       </div>
       <div class="bh-the-dau">
         <h2 id="t-gt"></h2>
         <button class="bh-en" type="button" id="nut-en" aria-expanded="false" lang="en">EN</button>
       </div>
       <p class="bh-giai-en" id="en-gt" lang="en"></p>
-      <p id="vi-gt"></p>
-      <p class="bh-noi-bai"><b>Nâng cao</b> · dành cho các bạn đã đọc thông, viết được câu. Mới bắt đầu? Các bạn học “Thơ lễ nghĩa” trong Bài 1–145 trước nhé: mỗi bài một đoạn thơ, Trâu Con giải thích ngắn và hỏi một việc làm ngoan.</p>
-      <div class="bh-noi-nut"><a class="ttv-nut-phu" href="https://vietclass.cvcec.org/#baihoc" target="_top">Tiếng Việt cơ bản</a><a class="ttv-nut-phu" href="https://vietclass.cvcec.org/#vanhoa" target="_top">Văn hoá truyền thống</a></div>
-      <p>Mỗi bài có hai khổ thơ. Ở mỗi bài, các bạn:</p>
+      <p id="vi-gt" class="cs-chi-vi" lang="vi"></p>
+      <p class="bh-noi-bai"><b data-en="Advanced">Nâng cao</b> · <span data-en="for learners who can read fluently and write sentences. Just starting? Please learn “Thơ lễ nghĩa” (Poems of good manners) in Lessons 1–145 first: each lesson has one short verse, a short explanation from Trâu Con and one question about a good deed.">dành cho các bạn đã đọc thông, viết được câu. Mới bắt đầu? Các bạn học “Thơ lễ nghĩa” trong Bài 1–145 trước nhé: mỗi bài một đoạn thơ, Trâu Con giải thích ngắn và hỏi một việc làm ngoan.</span></p>
+      <div class="bh-noi-nut"><a class="ttv-nut-phu" href="https://vietclass.cvcec.org/#baihoc" target="_top" data-en="Basic Vietnamese">Tiếng Việt cơ bản</a><a class="ttv-nut-phu" href="https://vietclass.cvcec.org/#vanhoa" target="_top" data-en="Traditional Culture">Văn hoá truyền thống</a></div>
+      <p data-en="Each lesson has two verses. In each lesson, you:">Mỗi bài có hai khổ thơ. Ở mỗi bài, các bạn:</p>
       <ul>
-        <li>nghe cô Hà đọc thơ và đọc theo,</li>
-        <li>nghe cô Hà giảng, chữ sáng theo giọng cô,</li>
-        <li>xem Trâu Con kể, hiểu “Thơ nói gì?”, làm câu hỏi “Em làm được”,</li>
-        <li>trả lời câu hỏi có tranh và viết theo mức Dễ – Vừa – Khó (ở các bài đã soạn đủ).</li>
+        <li data-en="listen to cô Hà read the poem and read along,">nghe cô Hà đọc thơ và đọc theo,</li>
+        <li data-en="listen to cô Hà’s lesson while the words light up with her voice,">nghe cô Hà giảng, chữ sáng theo giọng cô,</li>
+        <li data-en="watch Trâu Con retell it, learn “What does the poem say?” and answer the “I can do it” questions,">xem Trâu Con kể, hiểu “Thơ nói gì?”, làm câu hỏi “Em làm được”,</li>
+        <li data-en="answer picture questions and write at the Easy – Medium – Hard level (in completed lessons).">trả lời câu hỏi có tranh và viết theo mức Dễ – Vừa – Khó (ở các bài đã soạn đủ).</li>
       </ul>
     </section>
 
     <section class="ttv-the" aria-labelledby="t-ds">
-      <h2 id="t-ds" class="ttv-tieu-de" style="font-size:1.35rem;margin:0 0 14px">Chọn bài</h2>
+      <h2 id="t-ds" class="ttv-tieu-de" style="font-size:1.35rem;margin:0 0 14px" data-en="Choose a lesson">Chọn bài</h2>
       <ol class="ds-kho" id="ds-kho"></ol>
     </section>
 
-    <section class="ttv-the sap" id="sap-co" aria-label="Sắp có" hidden>
+    <section class="ttv-the sap" id="sap-co" aria-label="Sắp có" data-en-aria-label="Coming soon" hidden>
       <img src="assets/trau-reading.png" alt="">
       <div>
-        <h2 class="ttv-tieu-de" style="font-size:1.25rem;margin:0 0 4px">Sắp có: các bài tiếp theo của “Lên Tám”</h2>
-        <p style="margin:0;color:var(--ttv-chu-phu)">Cô Hà đang thu âm các bài từ khổ 65 trở đi. Các bạn quay lại sau nhé!</p>
+        <h2 class="ttv-tieu-de" style="font-size:1.25rem;margin:0 0 4px" data-en="Coming soon: more lessons of “Lên Tám”">Sắp có: các bài tiếp theo của “Lên Tám”</h2>
+        <p style="margin:0;color:var(--ttv-chu-phu)" data-en="Cô Hà is recording the lessons from verse 65 onwards. Please come back later!">Cô Hà đang thu âm các bài từ khổ 65 trở đi. Các bạn quay lại sau nhé!</p>
       </div>
     </section>
   </div>
@@ -128,7 +129,7 @@ document.querySelectorAll(".chon-bai button").forEach(function (b) {
 function ve() {
   const T = THO[BAI];
   document.querySelectorAll(".chon-bai button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.bai === BAI ? "true" : "false"); });
-  document.getElementById("t-gt").textContent = "Bài thơ “" + T.ten + "”";
+  CS.chu(document.getElementById("t-gt"), "Bài thơ “" + T.ten + "”", "The poem “" + T.ten + "”");
   document.getElementById("vi-gt").textContent = T.vi;
   document.getElementById("en-gt").textContent = T.en;
   document.getElementById("sap-co").hidden = BAI !== "lentam";
@@ -136,21 +137,24 @@ function ve() {
   T.ds.forEach(function (k) {
     const li = tao("li");
     const a = tao("a", "the-kho"); a.href = "kho.html#" + BAI + "-" + k.kho;
-    const dau = tao("div", "dau"); dau.appendChild(tao("span", "so", String(k.kho))); dau.appendChild(tao("span", "chu-de", k.chuDe)); a.appendChild(dau);
+    const dau = tao("div", "dau"); dau.appendChild(tao("span", "so", String(k.kho))); dau.appendChild(CS.chu(tao("span", "chu-de"), k.chuDe, CS.chuDe(k.chuDe))); a.appendChild(dau);
     const kt = k.khoTho || [2 * k.kho - 1, 2 * k.kho];
-    a.appendChild(tao("span", "nhan-kho", "Bài " + k.kho + " · Khổ " + kt[0] + "–" + kt[1]));
-    a.appendChild(tao("span", "ten", k.tieuDe));
-    const tho = tao("span", "tho"); k.cauDau.forEach(function (c) { tho.appendChild(tao("span", "", c)); }); tho.appendChild(tao("span", "", "…")); a.appendChild(tho);
+    a.appendChild(CS.chu(tao("span", "nhan-kho"), "Bài " + k.kho + " · Khổ " + kt[0] + "–" + kt[1], "Lesson " + k.kho + " · Verses " + kt[0] + "–" + kt[1]));
+    a.appendChild(CS.vi(tao("span", "ten", k.tieuDe)));
+    const tho = CS.vi(tao("span", "tho")); k.cauDau.forEach(function (c) { tho.appendChild(tao("span", "", c)); }); tho.appendChild(tao("span", "", "…")); a.appendChild(tho);
     const tt = tao("span", "tinh-trang");
-    tt.appendChild(tao("span", k.du ? "nhan-du" : "nhan-khung", k.du ? "Đủ bài" : "Đang soạn thêm"));
+    tt.appendChild(CS.chu(tao("span", k.du ? "nhan-du" : "nhan-khung"), k.du ? "Đủ bài" : "Đang soạn thêm", k.du ? "Complete" : "More coming"));
     const luu = docLuu(khoaKho(BAI, k.kho));
     const soSao = luu && luu.sao ? Object.keys(luu.sao).length : 0;
-    if (luu && luu.xong) tt.appendChild(tao("span", "nhan-xong", "★ Đã xong"));
-    else if (soSao) tt.appendChild(tao("span", "nhan-xong", "★ " + soSao + " sao"));
+    if (luu && luu.xong) tt.appendChild(CS.chu(tao("span", "nhan-xong"), "★ Đã xong", "★ Done"));
+    else if (soSao) tt.appendChild(CS.chu(tao("span", "nhan-xong"), "★ " + soSao + " sao", "★ " + soSao + (soSao === 1 ? " star" : " stars")));
     a.appendChild(tt);
     li.appendChild(a); ol.appendChild(li);
   });
 }
+CS.quet();
+CS.khiDoi(function () { document.title = CS.t("Bài học cuộc sống – Trường Tiếng Việt Của Em", "Life Lessons – Trường Tiếng Việt Của Em"); });
+CS.capNhat();
 ve();
 </script>
 </body>

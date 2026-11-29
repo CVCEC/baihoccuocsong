@@ -260,3 +260,10 @@
 .bh-muc-goi-y { font-size: .78rem; font-weight: 700; opacity: .85; }
 .bh-lua-chon.bh-lam { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 600px) { .bh-lua-chon.bh-lam { grid-template-columns: 1fr; } }
+
+/* Song ngữ (29-11-2026): ở English, phần tiếng Anh hiện sẵn, ẩn nút EN riêng (không còn hai công tắc ngôn ngữ). */
+html[data-cs-nn="en"] .bh-en { display: none; }
+html[data-cs-nn="en"] .bh-giai-en, html[data-cs-nn="en"] .bh-cap-en { display: block; }
+html[data-cs-nn="en"] .bh-loi .bh-doan .en { display: block; }
+html[data-cs-nn="en"] .cs-chi-vi { display: none; }
+html:not([data-cs-nn="en"]) .cs-chi-en { display: none; }

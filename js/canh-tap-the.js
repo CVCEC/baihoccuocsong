@@ -9,7 +9,7 @@
       var d = document.createElement("div"); d.className = "bh-tap-the"; d.setAttribute("aria-hidden", "true"); d.innerHTML = SVG;
       ds[i].appendChild(d);
       var san = document.createElement("div"); san.className = "bh-tap-the-san"; san.setAttribute("aria-hidden", "true"); ds[i].appendChild(san);
-      var nhan = document.createElement("p"); nhan.className = "bh-tap-the-ten"; nhan.textContent = "Khu tập thể"; ds[i].appendChild(nhan);
+      var nhan = document.createElement("p"); nhan.className = "bh-tap-the-ten"; nhan.textContent = "Khu tập thể"; nhan.lang = "vi"; ds[i].appendChild(nhan);
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ve); else ve();

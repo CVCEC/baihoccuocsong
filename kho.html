@@ -12,15 +12,16 @@
 <script src="js/hinh.js"></script>
 <script src="js/hinh-ghep.js"></script>
 <script src="js/canh-tap-the.js" defer></script>
+<script src="js/song-ngu.js"></script>
 </head>
 <body class="ttv-trang">
 
 <header class="ttv-canh bh-dau">
   <div class="bh-dau-trong">
-    <img src="assets/trau-wave.png" alt="Trâu Con vẫy tay chào">
+    <img src="assets/trau-wave.png" alt="Trâu Con vẫy tay chào" data-en-alt="Trâu Con waving hello">
     <div class="bh-dau-chu">
-      <span class="bh-nhan">Nâng cao · Lời thơ xưa – bài học nay</span>
-      <h1 class="ttv-tieu-de">Bài học cuộc sống</h1>
+      <span class="bh-nhan" data-en="Advanced · Old poems, lessons for today">Nâng cao · Lời thơ xưa – bài học nay</span>
+      <h1 class="ttv-tieu-de" data-en="Life Lessons">Bài học cuộc sống</h1>
       <p class="bh-phu" id="dau-phu"></p>
     </div>
   </div>
@@ -29,7 +30,7 @@
 <main data-ttv-nen="don-gian">
   <div class="bh-khung" id="khung">
     <section class="ttv-the bh-kho" aria-labelledby="t-kho">
-      <a class="bh-ve" id="ve-ds" href="index.html">← Danh sách các bài</a>
+      <a class="bh-ve" id="ve-ds" href="index.html" data-en="← All lessons">← Danh sách các bài</a>
       <h2 id="t-kho"></h2>
       <ol id="ds-kho"></ol>
     </section>
@@ -63,26 +64,30 @@ function nfc(s) { return (s || "").normalize("NFC"); }
 function so2(n) { return String(n).padStart(2, "0"); }
 /* Khoá lưu sao: Lên Sáu giữ nguyên "cuocsong:lensau:khoN" (không đổi tên). */
 function khoaKho(b, n) { return "cuocsong:" + b + (b === "lensau" ? ":kho" : ":bai") + n; }
+const C = CS.chu, T = CS.t;
+CS.quet();
 function docLuu(k) { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 
 (function () {
   const sc = document.createElement("script");
   sc.src = "data/" + BAI + "/" + DS_BAI[BAI].tep + so2(SO) + ".js";
   sc.onload = function () { veTrang(window.BAI_HOC); };
-  sc.onerror = function () { $("khung").appendChild(tao("p", "ttv-the", "Chưa tải được bài này. Các bạn thử lại sau nhé.")); };
+  sc.onerror = function () { $("khung").appendChild(C(tao("p", "ttv-the"), "Chưa tải được bài này. Các bạn thử lại sau nhé.", "This lesson could not be loaded. Please try again later.")); };
   document.head.appendChild(sc);
 })();
 
 function veTrang(B) {
   const KT = B.khoTho || [2 * B.kho - 1, 2 * B.kho];
   const NHAN_KHO = "Khổ " + KT[0] + "–" + KT[1];
-  document.title = "Bài học cuộc sống · " + DS_BAI[BAI].ten + " – Bài " + B.kho + " (" + NHAN_KHO.toLowerCase() + ")";
+  const NHAN_KHO_EN = "Verses " + KT[0] + "–" + KT[1];
+  function datTieuDe() { document.title = T("Bài học cuộc sống · " + DS_BAI[BAI].ten + " – Bài " + B.kho + " (" + NHAN_KHO.toLowerCase() + ")", "Life Lessons · " + DS_BAI[BAI].ten + " – Lesson " + B.kho + " (" + NHAN_KHO_EN.toLowerCase() + ")"); }
+  datTieuDe(); CS.khiDoi(datTieuDe);
   $("ve-ds").href = "index.html#" + BAI;
   const KHOA = khoaKho(BAI, B.kho);
   let duLieu = Object.assign({ sao: {}, viet: {}, ngay: [] }, docLuu(KHOA) || {});
   function luu() { try { localStorage.setItem(KHOA, JSON.stringify(duLieu)); } catch (e) {} }
   const SAO = [];
-  function coSao(id, ten) { SAO.push({ id: id, ten: ten }); }
+  function coSao(id, ten, tenEn) { SAO.push({ id: id, ten: ten, tenEn: tenEn || ten }); }
   /* Ghi kết quả lên cổng (TTV.ghiKetQua, từ 17-11-2026): mỗi hoạt động có sao báo một lần mỗi lần mở trang,
      kể cả khi sao đã có từ trước. Không tạo khoá localStorage mới. soTroChoi = số hoạt động có sao của bài. */
   const BAT_DAU = Date.now(); const daBao = new Set();
@@ -97,15 +102,16 @@ function veTrang(B) {
   }
   function datSao(id, diem, diemToiDa) { baoKetQua(id, diem, diemToiDa); if (duLieu.sao[id]) return; duLieu.sao[id] = true; luu(); veSao(); }
 
-  $("dau-phu").textContent = "Bài thơ “" + DS_BAI[BAI].ten + "” của Tản Đà · Bài " + B.kho + " · " + NHAN_KHO + " · Chủ đề: " + B.chuDe;
-  $("t-kho").textContent = "Bài thơ " + DS_BAI[BAI].ten + " · " + DS_BAI[BAI].tong + " bài";
+  C($("dau-phu"), "Bài thơ “" + DS_BAI[BAI].ten + "” của Tản Đà · Bài " + B.kho + " · " + NHAN_KHO + " · Chủ đề: " + B.chuDe,
+    "The poem “" + DS_BAI[BAI].ten + "” by Tản Đà · Lesson " + B.kho + " · " + NHAN_KHO_EN + " · Topic: " + CS.chuDe(B.chuDe));
+  C($("t-kho"), "Bài thơ " + DS_BAI[BAI].ten + " · " + DS_BAI[BAI].tong + " bài", "The poem " + DS_BAI[BAI].ten + " · " + DS_BAI[BAI].tong + " lessons");
   (function () {
     const ol = $("ds-kho");
     for (let i = 1; i <= DS_BAI[BAI].tong; i++) {
       const xong = (docLuu(khoaKho(BAI, i)) || {}).xong;
       const li = tao("li", i === B.kho ? "dang" : (xong ? "xong" : ""));
       const a = tao("a", "", String(i)); a.href = "kho.html#" + BAI + "-" + i;
-      a.setAttribute("aria-label", "Bài " + i + (i === B.kho ? ", đang học" : ""));
+      CS.tt(a, "aria-label", "Bài " + i + (i === B.kho ? ", đang học" : ""), "Lesson " + i + (i === B.kho ? ", current" : ""));
       if (i === B.kho) a.setAttribute("aria-current", "page");
       li.appendChild(a); ol.appendChild(li);
     }
@@ -118,33 +124,37 @@ function veTrang(B) {
   const NOI = (window.NOI_CO_BAN && NOI_CO_BAN[BAI] && NOI_CO_BAN[BAI][String(B.kho)]) || [];
   (function () {
     const sec = tao("section", "ttv-the bh-noi");
-    sec.appendChild(tao("p", "bh-noi-nhan", "Nâng cao"));
-    sec.appendChild(tao("p", "", "Dành cho các bạn đã đọc thông, viết được câu. Mới bắt đầu? Các bạn học “Thơ lễ nghĩa” trong Bài 1–145 trước nhé."));
+    sec.appendChild(C(tao("p", "bh-noi-nhan"), "Nâng cao", "Advanced"));
+    sec.appendChild(C(tao("p", ""), "Dành cho các bạn đã đọc thông, viết được câu. Mới bắt đầu? Các bạn học “Thơ lễ nghĩa” trong Bài 1–145 trước nhé.", "For learners who can read fluently and write sentences. Just starting? Please learn “Thơ lễ nghĩa” (Poems of good manners) in Lessons 1–145 first."));
     const bai = [], on = [];
     NOI.forEach(function (d) { d.bai.forEach(function (n) { if (bai.indexOf(n) < 0) bai.push(n); }); d.on.forEach(function (n) { if (on.indexOf(n) < 0) on.push(n); }); });
     if (bai.length) {
       const coVanHoa = bai.some(function (n) { return n >= 81; }), coCoBan = bai.some(function (n) { return n <= 80; });
       const goc = coVanHoa && coCoBan ? "Tiếng Việt cơ bản và Văn hoá truyền thống" : coVanHoa ? "Văn hoá truyền thống" : "Tiếng Việt cơ bản";
-      sec.appendChild(tao("p", "bh-noi-bai", "Đoạn thơ này các bạn đã gặp ở Bài " + bai.join(", ") + " (" + goc + ")" + (on.length ? ", ôn lại ở Bài " + on.join(", ") : "") + "."));
+      const gocEn = coVanHoa && coCoBan ? "Basic Vietnamese and Traditional Culture" : coVanHoa ? "Traditional Culture" : "Basic Vietnamese";
+      sec.appendChild(C(tao("p", "bh-noi-bai"), "Đoạn thơ này các bạn đã gặp ở Bài " + bai.join(", ") + " (" + goc + ")" + (on.length ? ", ôn lại ở Bài " + on.join(", ") : "") + ".",
+        "You met these verses in Lesson " + bai.join(", ") + " (" + gocEn + ")" + (on.length ? " and reviewed them in Lesson " + on.join(", ") : "") + "."));
       const hang = tao("div", "bh-noi-nut");
-      [[coCoBan, "baihoc", "Về Tiếng Việt cơ bản"], [coVanHoa, "vanhoa", "Về Văn hoá truyền thống"]].forEach(function (x) {
+      [[coCoBan, "baihoc", "Về Tiếng Việt cơ bản", "Go to Basic Vietnamese"], [coVanHoa, "vanhoa", "Về Văn hoá truyền thống", "Go to Traditional Culture"]].forEach(function (x) {
         if (!x[0]) return;
-        const a = tao("a", "ttv-nut-phu", x[2]); a.href = "https://vietclass.cvcec.org/#" + x[1]; a.target = "_top"; hang.appendChild(a);
+        const a = C(tao("a", "ttv-nut-phu"), x[2], x[3]); a.href = "https://vietclass.cvcec.org/#" + x[1]; a.target = "_top"; hang.appendChild(a);
       });
       sec.appendChild(hang);
     }
     khung.appendChild(sec);
   })();
   const thieu = [];
+  /* tieuDe: [tiếng Việt, English] (giao diện) hoặc một nút DOM (tên bài tiếng Việt) */
   function theMoi(id, tieuDe, en) {
     soMuc++;
     const sec = tao("section", "ttv-the"); sec.id = id;
     const dau = tao("div", "bh-the-dau");
-    const h2 = tao("h2"); h2.appendChild(tao("span", "bh-so", String(soMuc))); h2.appendChild(document.createTextNode(tieuDe));
+    const h2 = tao("h2"); h2.appendChild(tao("span", "bh-so", String(soMuc)));
+    if (Array.isArray(tieuDe)) h2.appendChild(C(tao("span"), tieuDe[0], tieuDe[1])); else h2.appendChild(tieuDe);
     dau.appendChild(h2);
     sec.appendChild(dau);
     if (en) {
-      const nut = tao("button", "bh-en", "EN"); nut.type = "button"; nut.lang = "en"; nut.setAttribute("aria-expanded", "false");
+      const nut = tao("button", "bh-en", "EN"); nut.type = "button"; nut.lang = "en"; nut.setAttribute("aria-expanded", "false"); nut.setAttribute("aria-label", "English explanation");
       const p = tao("p", "bh-giai-en", en); p.lang = "en";
       nut.addEventListener("click", function () { const mo = !p.classList.contains("mo"); p.classList.toggle("mo", mo); nut.setAttribute("aria-expanded", mo ? "true" : "false"); });
       dau.appendChild(nut); sec.appendChild(p);
@@ -156,18 +166,19 @@ function veTrang(B) {
   /* ---------- 1. Khổ thơ + cô Hà đọc ---------- */
   (function () {
     const soChu = (B.tho[0][0][0].match(/[0-9A-Za-zÀ-ỹđĐ]+/g) || []).length;
-    const sec = theMoi("phan-tho", "Bài " + B.kho + " · " + B.tieuDe,
+    const tdTho = tao("span"); tdTho.appendChild(C(tao("span"), "Bài " + B.kho, "Lesson " + B.kho)); tdTho.appendChild(document.createTextNode(" · ")); tdTho.appendChild(CS.vi(tao("span", "", B.tieuDe)));
+    const sec = theMoi("phan-tho", tdTho,
       (B.tieuDeEn ? B.tieuDeEn + " " : "") + "This lesson has verses " + KT[0] + " and " + KT[1] + ". Tap the button to hear cô Hà read them, and read along. Each line has " + soChu + " words.");
-    const tho = tao("div", "bh-tho n" + B.tho.length); const cau = [];
+    const tho = CS.vi(tao("div", "bh-tho n" + B.tho.length)); const cau = [];
     B.tho.forEach(function (nhom) {
       const div = tao("div", "nhom");
       nhom.forEach(function (c) { const p = tao("p"); const sp = tao("span", "bh-nua", c[0]); cau.push({ el: sp, bd: c[1], kt: c[2] }); p.appendChild(sp); div.appendChild(p); });
       tho.appendChild(div);
     });
     sec.appendChild(tho);
-    const hang = tao("div", "bh-nut-hang"); const nut = tao("button", "ttv-nut", "▶ Nghe cô Hà đọc thơ"); nut.type = "button";
+    const hang = tao("div", "bh-nut-hang"); const nut = C(tao("button", "ttv-nut"), "▶ Nghe cô Hà đọc thơ", "▶ Listen to cô Hà read"); nut.type = "button";
     hang.appendChild(nut); sec.appendChild(hang);
-    sec.appendChild(tao("p", "bh-ghi", NHAN_KHO + " của bài thơ. Mỗi câu thơ có " + soChu + " chữ. Chữ sáng lên theo giọng cô, các bạn đọc theo nhé!"));
+    sec.appendChild(C(tao("p", "bh-ghi"), NHAN_KHO + " của bài thơ. Mỗi câu thơ có " + soChu + " chữ. Chữ sáng lên theo giọng cô, các bạn đọc theo nhé!", NHAN_KHO_EN + " of the poem. Each line has " + soChu + " words. The words light up with her voice, so read along!"));
     const am = new Audio(); am.preload = "none"; let dang = false;
     function toSang() {
       const t = am.currentTime;
@@ -179,31 +190,31 @@ function veTrang(B) {
       if (!am.src) am.src = B.amThanh.tho;
       am.currentTime = 0; const p = am.play(); if (p && p.catch) p.catch(function () {});
     });
-    am.addEventListener("play", function () { dang = true; nut.textContent = "⏸ Dừng"; requestAnimationFrame(toSang); });
-    am.addEventListener("pause", function () { dang = false; nut.textContent = "▶ Nghe cô Hà đọc thơ"; toSang(); });
+    am.addEventListener("play", function () { dang = true; C(nut, "⏸ Dừng", "⏸ Pause"); requestAnimationFrame(toSang); });
+    am.addEventListener("pause", function () { dang = false; C(nut, "▶ Nghe cô Hà đọc thơ", "▶ Listen to cô Hà read"); toSang(); });
     am.addEventListener("ended", function () { datSao("tho"); });
-    coSao("tho", "Nghe cô Hà đọc thơ");
+    coSao("tho", "Nghe cô Hà đọc thơ", "Listen to cô Hà read the poem");
   })();
 
   /* ---------- 2. Video ---------- */
   if (B.video) {
-    const sec = theMoi("phan-video", "Xem Trâu Con kể", "Watch Trâu Con explain this verse in simple words. Cô Hà reads the poem, then Trâu Con tells you what it means.");
+    const sec = theMoi("phan-video", ["Xem Trâu Con kể", "Watch Trâu Con retell it"], "Watch Trâu Con explain this verse in simple words. Cô Hà reads the poem, then Trâu Con tells you what it means.");
     const v = tao("video"); v.src = B.video.src; if (B.video.poster) v.poster = B.video.poster;
     v.controls = true; v.preload = "none"; v.setAttribute("playsinline", ""); v.setAttribute("controlsList", "nodownload noplaybackrate"); v.disablePictureInPicture = true;
     v.addEventListener("ended", function () { datSao("video"); });
-    sec.appendChild(v); coSao("video", "Xem video");
-  } else thieu.push("Video Trâu Con kể khổ thơ");
+    sec.appendChild(v); coSao("video", "Xem video", "Watch the video");
+  } else thieu.push(["Video Trâu Con kể khổ thơ", "Video: Trâu Con retells the verses"]);
 
   /* ---------- 3. Dịch xuôi ---------- */
   if (B.dichXuoi) {
-    const sec = theMoi("phan-xuoi", "Thơ nói gì?", null);
-    const nut = tao("button", "bh-en", "EN"); nut.type = "button"; nut.lang = "en"; nut.setAttribute("aria-expanded", "false");
+    const sec = theMoi("phan-xuoi", ["Thơ nói gì?", "What does the poem say?"], null);
+    const nut = tao("button", "bh-en", "EN"); nut.type = "button"; nut.lang = "en"; nut.setAttribute("aria-expanded", "false"); nut.setAttribute("aria-label", "English explanation");
     sec.querySelector(".bh-the-dau").appendChild(nut);
     const box = tao("div");
     B.dichXuoi.forEach(function (c) {
       const d = tao("div", "bh-cap");
-      const pt = tao("p", "bh-cap-tho"); B.tho[c.nhom].forEach(function (x) { pt.appendChild(tao("span", "", x[0])); });
-      d.appendChild(pt); d.appendChild(tao("p", "bh-cap-xuoi", c.vi));
+      const pt = CS.vi(tao("p", "bh-cap-tho")); B.tho[c.nhom].forEach(function (x) { pt.appendChild(tao("span", "", x[0])); });
+      d.appendChild(pt); d.appendChild(CS.vi(tao("p", "bh-cap-xuoi", c.vi)));
       const en = tao("p", "bh-cap-en", c.en); en.lang = "en"; d.appendChild(en); box.appendChild(d);
     });
     sec.appendChild(box);
@@ -211,24 +222,24 @@ function veTrang(B) {
       const mo = nut.getAttribute("aria-expanded") !== "true"; nut.setAttribute("aria-expanded", mo ? "true" : "false");
       box.querySelectorAll(".bh-cap-en").forEach(function (e) { e.classList.toggle("mo", mo); });
     });
-  } else thieu.push("Thơ nói gì? (có tiếng Anh)");
+  } else thieu.push(["Thơ nói gì? (có tiếng Anh)", "What does the poem say? (with English)"]);
 
   /* ---------- Em làm được: câu hỏi việc làm đúng, giống trình độ cơ bản ---------- */
   if (NOI.length) {
-    const sec = theMoi("phan-lam", "Em làm được",
+    const sec = theMoi("phan-lam", ["Em làm được", "I can do it"],
       "These are the same questions as in the basic lessons. Choose the good thing to do.");
     NOI.forEach(function (d, i) {
-      const c = tao("div", "bh-cau"); c.appendChild(tao("h3", "", "Câu " + (i + 1) + ". " + d.hoi));
-      const ds = tao("div", "bh-lua-chon bh-lam"); const ph = tao("div", "bh-phan-hoi"); const nhan = tao("span"); ph.appendChild(nhan);
+      const c = tao("div", "bh-cau"); const h3l = tao("h3"); h3l.appendChild(C(tao("span"), "Câu " + (i + 1) + ". ", "Question " + (i + 1) + ". ")); h3l.appendChild(CS.vi(tao("span", "", d.hoi))); c.appendChild(h3l);
+      const ds = CS.vi(tao("div", "bh-lua-chon bh-lam")); const ph = tao("div", "bh-phan-hoi"); const nhan = tao("span"); ph.appendChild(nhan);
       const chon = Math.random() < 0.5 ? [d.dung, d.sai] : [d.sai, d.dung];
       chon.forEach(function (ch) {
         const b = tao("button", "", ch); b.type = "button";
         b.addEventListener("click", function () {
           ds.querySelectorAll("button").forEach(function (x) { x.classList.remove("sai"); });
           if (ch === d.dung) {
-            b.classList.add("dung"); nhan.className = "ttv-nhan-dung"; nhan.textContent = "Đúng rồi!";
+            b.classList.add("dung"); nhan.className = "ttv-nhan-dung"; C(nhan, "Đúng rồi!", "Correct!");
             ds.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
-          } else { b.classList.add("sai"); nhan.className = "ttv-nhan-sai"; nhan.textContent = "Thử lại nhé"; }
+          } else { b.classList.add("sai"); nhan.className = "ttv-nhan-sai"; C(nhan, "Thử lại nhé", "Try again!"); }
           ph.classList.add("hien");
         });
         ds.appendChild(b);
@@ -239,40 +250,41 @@ function veTrang(B) {
 
   /* ---------- 4. Thẻ từ ---------- */
   if (B.tuKho) {
-    const sec = theMoi("phan-tu", "Thẻ từ khó", "Tap each card to see what the word means. Turn over all the cards to earn a star.");
-    sec.appendChild(tao("p", "bh-ghi", "Chạm vào thẻ để xem nghĩa.")).style.margin = "0 0 12px";
+    const sec = theMoi("phan-tu", ["Thẻ từ khó", "Word cards"], "Tap each card to see what the word means. Turn over all the cards to earn a star.");
+    sec.appendChild(C(tao("p", "bh-ghi"), "Chạm vào thẻ để xem nghĩa.", "Tap a card to see its meaning.")).style.margin = "0 0 12px";
     const luoi = tao("div", "bh-the-tu"); const daLat = new Set();
     B.tuKho.forEach(function (w, i) {
       const b = tao("button", "bh-tu"); b.type = "button"; b.setAttribute("aria-pressed", "false");
-      b.appendChild(tao("span", "mat-truoc", w.tu));
-      const sau = tao("span", "mat-sau", w.nghia); const em = tao("em", "", w.en); em.lang = "en"; sau.appendChild(em); b.appendChild(sau);
+      b.appendChild(CS.vi(tao("span", "mat-truoc", w.tu)));
+      const sau = tao("span", "mat-sau"); sau.appendChild(CS.vi(tao("span", "", w.nghia))); const em = tao("em", "", w.en); em.lang = "en"; sau.appendChild(em); b.appendChild(sau);
       b.addEventListener("click", function () {
         const lat = !b.classList.contains("lat"); b.classList.toggle("lat", lat); b.setAttribute("aria-pressed", lat ? "true" : "false");
         daLat.add(i); if (daLat.size === B.tuKho.length) datSao("tu");
       });
       luoi.appendChild(b);
     });
-    sec.appendChild(luoi); coSao("tu", "Lật đủ thẻ từ");
-  } else thieu.push("Thẻ từ khó");
+    sec.appendChild(luoi); coSao("tu", "Lật đủ thẻ từ", "Turn over all word cards");
+  } else thieu.push(["Thẻ từ khó", "Word cards"]);
 
   /* ---------- 5. Nghe cô Hà giảng + lời giảng ---------- */
   (function () {
     const coEn = B.loiGiang.some(function (d) { return d.en; });
     const phut = Math.round((B.amThanh.giangGiay || 0) / 60);
-    const sec = theMoi("phan-giang", "Nghe cô Hà giảng",
+    const sec = theMoi("phan-giang", ["Nghe cô Hà giảng", "Listen to cô Hà’s lesson"],
       "Listen to cô Hà's lesson (about " + phut + " minutes) and follow the words below." + (coEn ? " Tap EN to see a short English explanation of each part." : "") + " Tap any part to listen from there.");
     const hang = tao("div", "bh-giang");
     const img = tao("img"); img.src = "assets/trau-listening.png"; img.alt = ""; hang.appendChild(img);
     const cot = tao("div");
     const a = tao("audio"); a.controls = true; a.preload = "none"; a.setAttribute("controlsList", "nodownload"); a.src = B.amThanh.giang;
-    cot.appendChild(a); cot.appendChild(tao("p", "bh-ghi", "Bài giảng của cô Hà, khoảng " + phut + " phút."));
+    CS.tt(a, "aria-label", "Bài giảng của cô Hà", "Cô Hà’s lesson");
+    cot.appendChild(a); cot.appendChild(C(tao("p", "bh-ghi"), "Bài giảng của cô Hà, khoảng " + phut + " phút.", "Cô Hà’s lesson, about " + phut + " minutes."));
     hang.appendChild(cot); sec.appendChild(hang);
-    const dau = tao("div", "bh-loi-dau"); dau.appendChild(tao("h3", "", "Lời cô giảng"));
+    const dau = tao("div", "bh-loi-dau"); dau.appendChild(C(tao("h3"), "Lời cô giảng", "Lesson transcript"));
     let nutEn = null;
-    if (coEn) { nutEn = tao("button", "bh-en", "EN"); nutEn.type = "button"; nutEn.lang = "en"; nutEn.setAttribute("aria-expanded", "false"); dau.appendChild(nutEn); }
+    if (coEn) { nutEn = tao("button", "bh-en", "EN"); nutEn.type = "button"; nutEn.lang = "en"; nutEn.setAttribute("aria-expanded", "false"); nutEn.setAttribute("aria-label", "English explanation"); dau.appendChild(nutEn); }
     sec.appendChild(dau);
-    const loi = tao("div", "bh-loi"); loi.setAttribute("aria-label", "Lời cô giảng"); sec.appendChild(loi);
-    sec.appendChild(tao("p", "bh-ghi", "Chữ sáng theo giọng cô. Chạm vào một đoạn để nghe lại từ chỗ đó."));
+    const loi = tao("div", "bh-loi"); CS.tt(loi, "aria-label", "Lời cô giảng", "Lesson transcript"); sec.appendChild(loi);
+    sec.appendChild(C(tao("p", "bh-ghi"), "Chữ sáng theo giọng cô. Chạm vào một đoạn để nghe lại từ chỗ đó.", "The words light up with her voice. Tap a part to listen from there."));
     a.addEventListener("timeupdate", function () { if (a.duration && a.currentTime / a.duration > 0.8) datSao("giang"); });
     function nhayToi(t) {
       const choi = function () { const p = a.play(); if (p && p.catch) p.catch(function () {}); };
@@ -283,7 +295,7 @@ function veTrang(B) {
     const doan = [];
     B.loiGiang.forEach(function (d) {
       const b = tao("button", "bh-doan"); b.type = "button";
-      if (d.tho) d.tho.forEach(function (c) { b.appendChild(tao("span", "tho", c)); }); else b.appendChild(tao("span", "vi", d.vi));
+      if (d.tho) d.tho.forEach(function (c) { b.appendChild(CS.vi(tao("span", "tho", c))); }); else b.appendChild(CS.vi(tao("span", "vi", d.vi)));
       if (d.en) { const en = tao("span", "en", d.en); en.lang = "en"; b.appendChild(en); }
       b.addEventListener("click", function () { nhayToi(Math.max(0, d.t - 0.3)); });
       doan.push({ el: b, t: d.t }); loi.appendChild(b);
@@ -308,20 +320,20 @@ function veTrang(B) {
     if (nutEn) nutEn.addEventListener("click", function () {
       const mo = nutEn.getAttribute("aria-expanded") !== "true"; nutEn.setAttribute("aria-expanded", mo ? "true" : "false"); loi.classList.toggle("hien-en", mo);
     });
-    coSao("giang", "Nghe cô Hà giảng");
-    if (!coEn) thieu.push("Giải thích tiếng Anh cho lời giảng");
+    coSao("giang", "Nghe cô Hà giảng", "Listen to cô Hà’s lesson");
+    if (!coEn) thieu.push(["Giải thích tiếng Anh cho lời giảng", "English notes for the lesson transcript"]);
   })();
 
   /* ---------- 6. Câu hỏi ---------- */
   if (B.cauHoi || B.keBoMe) {
-    const sec = theMoi("phan-hoi", B.cauHoi ? "Trả lời câu hỏi" : "Kể cho bố mẹ nghe",
+    const sec = theMoi("phan-hoi", B.cauHoi ? ["Trả lời câu hỏi", "Answer the questions"] : ["Kể cho bố mẹ nghe", "Tell your family"],
       B.cauHoi ? "Look at the pictures and choose the best answer. Get them all right to earn a star. Then talk about the last questions with your family."
                : "Talk about these questions from cô Hà with your family.");
     if (B.cauHoi) {
       const box = tao("div"); const dungHet = new Set(); const saiTruoc = new Set();
       B.cauHoi.forEach(function (q, i) {
-        const c = tao("div", "bh-cau"); c.appendChild(tao("h3", "", "Câu " + (i + 1) + ". " + q.hoi));
-        const ds = tao("div", "bh-lua-chon"); const ph = tao("div", "bh-phan-hoi"); const nhan = tao("span"); const giai = tao("span", "giai");
+        const c = tao("div", "bh-cau"); const h3q = tao("h3"); h3q.appendChild(C(tao("span"), "Câu " + (i + 1) + ". ", "Question " + (i + 1) + ". ")); h3q.appendChild(CS.vi(tao("span", "", q.hoi))); c.appendChild(h3q);
+        const ds = CS.vi(tao("div", "bh-lua-chon")); const ph = tao("div", "bh-phan-hoi"); const nhan = tao("span"); const giai = CS.vi(tao("span", "giai"));
         ph.appendChild(nhan); ph.appendChild(giai);
         q.chon.forEach(function (ch, j) {
           const b = tao("button"); b.type = "button";
@@ -330,36 +342,36 @@ function veTrang(B) {
           b.addEventListener("click", function () {
             ds.querySelectorAll("button").forEach(function (x) { x.classList.remove("sai"); });
             if (j === q.dung) {
-              b.classList.add("dung"); nhan.className = "ttv-nhan-dung"; nhan.textContent = "Đúng rồi!"; giai.textContent = q.giai; dungHet.add(i);
+              b.classList.add("dung"); nhan.className = "ttv-nhan-dung"; C(nhan, "Đúng rồi!", "Correct!"); giai.textContent = q.giai; dungHet.add(i);
               ds.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
               if (dungHet.size === B.cauHoi.length) datSao("hoi", B.cauHoi.length - saiTruoc.size, B.cauHoi.length);
-            } else { saiTruoc.add(i); b.classList.add("sai"); nhan.className = "ttv-nhan-sai"; nhan.textContent = "Thử lại nhé"; giai.textContent = ""; }
+            } else { saiTruoc.add(i); b.classList.add("sai"); nhan.className = "ttv-nhan-sai"; C(nhan, "Thử lại nhé", "Try again!"); giai.textContent = ""; }
             ph.classList.add("hien");
           });
           ds.appendChild(b);
         });
         c.appendChild(ds); c.appendChild(ph); box.appendChild(c);
       });
-      sec.appendChild(box); coSao("hoi", "Trả lời đúng các câu hỏi");
-    } else thieu.push("Câu hỏi có tranh minh hoạ");
+      sec.appendChild(box); coSao("hoi", "Trả lời đúng các câu hỏi", "Answer all questions correctly");
+    } else thieu.push(["Câu hỏi có tranh minh hoạ", "Picture questions"]);
     if (B.keBoMe) {
-      const ke = tao("div", "bh-ke"); if (B.cauHoi) ke.appendChild(tao("h3", "", "Kể cho bố mẹ nghe"));
-      const ul = tao("ul"); B.keBoMe.forEach(function (k) { ul.appendChild(tao("li", "", k)); }); ke.appendChild(ul); sec.appendChild(ke);
+      const ke = tao("div", "bh-ke"); if (B.cauHoi) ke.appendChild(C(tao("h3"), "Kể cho bố mẹ nghe", "Tell your family"));
+      const ul = CS.vi(tao("ul")); B.keBoMe.forEach(function (k) { ul.appendChild(tao("li", "", k)); }); ke.appendChild(ul); sec.appendChild(ke);
     }
-  } else thieu.push("Câu hỏi có tranh minh hoạ");
+  } else thieu.push(["Câu hỏi có tranh minh hoạ", "Picture questions"]);
 
   /* ---------- 7. Viết ---------- */
   if (B.viet) {
-    const sec = theMoi("phan-viet", "Viết đoạn văn ngắn",
+    const sec = theMoi("phan-viet", ["Viết đoạn văn ngắn", "Write a short paragraph"],
       "Pick your level. Dễ (easy): fill in the missing words. Vừa (medium): finish three sentences. Khó (hard): write a short paragraph of 5–7 sentences. Your writing is saved on this device.");
-    const muc = tao("div", "bh-muc"); muc.setAttribute("role", "tablist");
-    const ten = [["mam", "★ Dễ", "mới viết được từ"], ["choi", "★★ Vừa", "viết được câu"], ["la", "★★★ Khó", "viết được đoạn văn"]]; const phan = {};
+    const muc = tao("div", "bh-muc"); muc.setAttribute("role", "tablist"); CS.tt(muc, "aria-label", "Chọn mức viết", "Choose your writing level");
+    const ten = [["mam", "★ Dễ", "mới viết được từ", "★ Easy", "I can write words"], ["choi", "★★ Vừa", "viết được câu", "★★ Medium", "I can write sentences"], ["la", "★★★ Khó", "viết được đoạn văn", "★★★ Hard", "I can write a paragraph"]]; const phan = {};
     // Nhớ mức viết bé chọn lần trước (khoá riêng, mới: cuocsong:muc-viet)
     const KHOA_MUC = "cuocsong:muc-viet";
     let mucDaChon = "mam"; try { const v = localStorage.getItem(KHOA_MUC); if (v === "mam" || v === "choi" || v === "la") mucDaChon = v; } catch (e) {}
     ten.forEach(function (x) {
       const b = tao("button", ""); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", x[0] === mucDaChon ? "true" : "false"); b.dataset.muc = x[0];
-      b.appendChild(tao("span", "bh-muc-ten", x[1])); b.appendChild(tao("small", "bh-muc-goi-y", x[2]));
+      b.appendChild(C(tao("span", "bh-muc-ten"), x[1], x[3])); b.appendChild(C(tao("small", "bh-muc-goi-y"), x[2], x[4]));
       muc.appendChild(b);
       b.addEventListener("click", function () {
         muc.querySelectorAll("button").forEach(function (y) { y.setAttribute("aria-selected", y === b ? "true" : "false"); });
@@ -371,53 +383,53 @@ function veTrang(B) {
     ["mam", "choi", "la"].forEach(function (k) { phan[k] = tao("div", "bh-viet-phan" + (k === mucDaChon ? " mo" : "")); phan[k].setAttribute("role", "tabpanel"); sec.appendChild(phan[k]); });
 
     // Dễ: điền từ
-    phan.mam.appendChild(tao("p", "bh-goi-y", "Chạm vào từ để điền vào chỗ trống:"));
-    const cauDien = tao("div", "bh-cau-dien"); phan.mam.appendChild(cauDien);
+    phan.mam.appendChild(C(tao("p", "bh-goi-y"), "Chạm vào từ để điền vào chỗ trống:", "Tap a word to fill in the blanks:"));
+    const cauDien = CS.vi(tao("div", "bh-cau-dien")); phan.mam.appendChild(cauDien);
     const dapAn = [];
     B.viet.mam.cau.split(/(\[[^\]]+\])/).forEach(function (p) {
       const mm = p.match(/^\[(.+)\]$/);
-      if (mm) { const o = tao("button", "bh-o"); o.type = "button"; o.setAttribute("aria-label", "Chỗ trống"); o.dataset.dung = mm[1]; o.dataset.chon = "";
+      if (mm) { const o = tao("button", "bh-o"); o.type = "button"; CS.tt(o, "aria-label", "Chỗ trống", "Blank"); o.dataset.dung = mm[1]; o.dataset.chon = "";
         o.addEventListener("click", function () { if (o.dataset.chon) boChon(o); }); dapAn.push(o); cauDien.appendChild(o); }
       else if (p) cauDien.appendChild(document.createTextNode(p));
     });
-    const kho = tao("div", "bh-kho-tu"); phan.mam.appendChild(kho);
+    const kho = CS.vi(tao("div", "bh-kho-tu")); phan.mam.appendChild(kho);
     const tuDien = dapAn.map(function (o) { return o.dataset.dung; }).concat(B.viet.mam.them || []).sort(function (a, b) { return a.localeCompare(b, "vi"); });
     tuDien.forEach(function (w) {
       const b = tao("button", "", w); b.type = "button";
       b.addEventListener("click", function () {
         const trong = dapAn.find(function (o) { return !o.dataset.chon; }); if (!trong) return;
-        trong.dataset.chon = w; trong.textContent = w; trong.classList.add("co"); trong.classList.remove("dung", "sai"); b.disabled = true; trong._nut = b; kq.textContent = "";
+        trong.dataset.chon = w; trong.textContent = w; trong.classList.add("co"); trong.classList.remove("dung", "sai"); b.disabled = true; trong._nut = b; C(kq, "", "");
       });
       kho.appendChild(b);
     });
     function boChon(o) { if (o._nut) o._nut.disabled = false; o.dataset.chon = ""; o.textContent = ""; o._nut = null; o.classList.remove("co", "dung", "sai"); }
-    const hang = tao("div", "bh-nut-hang"); const nk = tao("button", "ttv-nut", "Kiểm tra"); nk.type = "button"; const nx = tao("button", "ttv-nut-phu", "Làm lại"); nx.type = "button"; const kq = tao("span");
+    const hang = tao("div", "bh-nut-hang"); const nk = C(tao("button", "ttv-nut"), "Kiểm tra", "Check"); nk.type = "button"; const nx = C(tao("button", "ttv-nut-phu"), "Làm lại", "Start over"); nx.type = "button"; const kq = tao("span");
     hang.appendChild(nk); hang.appendChild(nx); hang.appendChild(kq); phan.mam.appendChild(hang);
-    nx.addEventListener("click", function () { dapAn.forEach(boChon); kq.textContent = ""; });
+    nx.addEventListener("click", function () { dapAn.forEach(boChon); C(kq, "", ""); });
     nk.addEventListener("click", function () {
       let d = 0; dapAn.forEach(function (o) { const ok = nfc(o.dataset.chon) === nfc(o.dataset.dung); o.classList.toggle("dung", ok); o.classList.toggle("sai", !!o.dataset.chon && !ok); if (ok) d++; });
-      kq.className = d === dapAn.length ? "ttv-nhan-dung" : "ttv-nhan-sai"; kq.textContent = d === dapAn.length ? "Đúng rồi!" : "Thử lại nhé";
+      kq.className = d === dapAn.length ? "ttv-nhan-dung" : "ttv-nhan-sai"; if (d === dapAn.length) C(kq, "Đúng rồi!", "Correct!"); else C(kq, "Thử lại nhé", "Try again!");
       if (d === dapAn.length) datSao("viet");
     });
 
     // Vừa: hoàn thành câu
-    phan.choi.appendChild(tao("p", "bh-goi-y", "Viết tiếp cho thành câu của em:"));
+    phan.choi.appendChild(C(tao("p", "bh-goi-y"), "Viết tiếp cho thành câu của em:", "Finish each sentence in your own words (in Vietnamese):"));
     B.viet.choi.forEach(function (c, i) {
-      const id = "o-choi-" + i; const lb = tao("label", "", c.mo + " …"); lb.htmlFor = id;
-      const ta = tao("textarea"); ta.id = id; ta.dataset.luu = "choi" + i; ta.placeholder = "Ví dụ: " + c.mo + " " + c.vd.replace("…", "");
+      const id = "o-choi-" + i; const lb = CS.vi(tao("label", "", c.mo + " …")); lb.htmlFor = id;
+      const ta = CS.vi(tao("textarea")); ta.id = id; ta.dataset.luu = "choi" + i; CS.tt(ta, "placeholder", "Ví dụ: " + c.mo + " " + c.vd.replace("…", ""), "Example: " + c.mo + " " + c.vd.replace("…", ""));
       ta.value = duLieu.viet["choi" + i] || c.mo + " "; phan.choi.appendChild(lb); phan.choi.appendChild(ta);
     });
     // Khó: đoạn văn
-    phan.la.appendChild(tao("p", "bh-goi-y", B.viet.la.de));
-    phan.la.appendChild(tao("p", "", "Gợi ý:")).style.margin = "0";
-    const gy = tao("ul", "bh-goi-y-ds"); B.viet.la.goiY.forEach(function (g) { gy.appendChild(tao("li", "", g)); }); phan.la.appendChild(gy);
-    const lb = tao("label", "", "Đoạn văn của em"); lb.htmlFor = "o-la"; phan.la.appendChild(lb);
-    const taLa = tao("textarea", "dai"); taLa.id = "o-la"; taLa.dataset.luu = "la"; taLa.value = duLieu.viet.la || ""; phan.la.appendChild(taLa);
+    phan.la.appendChild(CS.vi(tao("p", "bh-goi-y", B.viet.la.de)));
+    phan.la.appendChild(C(tao("p"), "Gợi ý:", "Ideas:")).style.margin = "0";
+    const gy = CS.vi(tao("ul", "bh-goi-y-ds")); B.viet.la.goiY.forEach(function (g) { gy.appendChild(tao("li", "", g)); }); phan.la.appendChild(gy);
+    const lb = C(tao("label"), "Đoạn văn của em", "Your paragraph (in Vietnamese)"); lb.htmlFor = "o-la"; phan.la.appendChild(lb);
+    const taLa = CS.vi(tao("textarea", "dai")); taLa.id = "o-la"; taLa.dataset.luu = "la"; taLa.value = duLieu.viet.la || ""; phan.la.appendChild(taLa);
     const dem = tao("p", "bh-dem"); phan.la.appendChild(dem);
-    phan.la.appendChild(tao("p", "", "Từ hay có thể dùng:")).style.cssText = "margin:10px 0 0;font-weight:800";
-    const tg = tao("ul", "bh-tu-goi-y"); B.viet.la.tu.forEach(function (w) { tg.appendChild(tao("li", "", w)); }); phan.la.appendChild(tg);
+    phan.la.appendChild(C(tao("p"), "Từ hay có thể dùng:", "Useful words:")).style.cssText = "margin:10px 0 0;font-weight:800";
+    const tg = CS.vi(tao("ul", "bh-tu-goi-y")); B.viet.la.tu.forEach(function (w) { tg.appendChild(tao("li", "", w)); }); phan.la.appendChild(tg);
     function demCau(s) { return (nfc(s).match(/[^.!?…]+[.!?…]+/g) || []).filter(function (x) { return x.trim().split(/\s+/).length >= 3; }).length; }
-    function capNhatDem() { const n = demCau(taLa.value); dem.textContent = "Em đã viết " + n + " câu."; return n; }
+    function capNhatDem() { const n = demCau(taLa.value); C(dem, "Em đã viết " + n + " câu.", "You have written " + n + (n === 1 ? " sentence." : " sentences.")); return n; }
     capNhatDem();
     sec.querySelectorAll("textarea[data-luu]").forEach(function (ta) {
       ta.addEventListener("input", function () {
@@ -428,68 +440,69 @@ function veTrang(B) {
       });
     });
     const hc = tao("div", "bh-nut-hang"); hc.style.marginTop = "14px";
-    const nc = tao("button", "ttv-nut-phu", "Sao chép bài viết"); nc.type = "button"; const bao = tao("span", "bh-ghi"); bao.style.margin = "0";
+    const nc = C(tao("button", "ttv-nut-phu"), "Sao chép bài viết", "Copy my writing"); nc.type = "button"; const bao = tao("span", "bh-ghi"); bao.style.margin = "0";
     hc.appendChild(nc); hc.appendChild(bao); sec.appendChild(hc);
     nc.addEventListener("click", function () {
       const ph = []; const ch = B.viet.choi.map(function (c, i) { return (duLieu.viet["choi" + i] || "").trim(); }).filter(Boolean).join("\n");
       if (ch) ph.push(ch); if ((duLieu.viet.la || "").trim()) ph.push(duLieu.viet.la.trim());
-      if (!ph.length) { bao.textContent = "Em chưa viết gì ở mức Vừa hoặc Khó."; return; }
+      if (!ph.length) { C(bao, "Em chưa viết gì ở mức Vừa hoặc Khó.", "You have not written anything at the Medium or Hard level yet."); return; }
       const chu = DS_BAI[BAI].ten + " – Bài " + B.kho + " (" + NHAN_KHO.toLowerCase() + ")\n\n" + ph.join("\n\n");
-      try { navigator.clipboard.writeText(chu).then(function () { bao.textContent = "Đã sao chép. Em dán gửi thầy cô nhé!"; }, function () { bao.textContent = "Máy này chưa cho sao chép. Em chọn chữ rồi sao chép nhé."; }); }
-      catch (e) { bao.textContent = "Máy này chưa cho sao chép. Em chọn chữ rồi sao chép nhé."; }
+      const khongChep = function () { C(bao, "Máy này chưa cho sao chép. Em chọn chữ rồi sao chép nhé.", "This device does not allow copying. Please select the text and copy it."); };
+      try { navigator.clipboard.writeText(chu).then(function () { C(bao, "Đã sao chép. Em dán gửi thầy cô nhé!", "Copied! Paste it to send to your teacher."); }, khongChep); }
+      catch (e) { khongChep(); }
     });
-    coSao("viet", "Viết bài");
-  } else thieu.push("Viết đoạn văn ngắn (Dễ – Vừa – Khó)");
+    coSao("viet", "Viết bài", "Writing");
+  } else thieu.push(["Viết đoạn văn ngắn (Dễ – Vừa – Khó)", "Short writing (Easy – Medium – Hard)"]);
 
   /* ---------- 8. Bài học cuộc sống ---------- */
   if (B.baiHoc) {
-    const sec = theMoi("phan-bai-hoc", "Bài học cuộc sống", B.baiHocEn || null);
+    const sec = theMoi("phan-bai-hoc", ["Bài học cuộc sống", "Life lessons"], B.baiHocEn || null);
     const hang = tao("div", "bh-bai-hoc"); const img = tao("img"); img.src = "assets/trau-thumbs-up.png"; img.alt = ""; hang.appendChild(img);
-    const ul = tao("ul"); B.baiHoc.forEach(function (b) { ul.appendChild(tao("li", "", b)); }); hang.appendChild(ul); sec.appendChild(hang);
+    const ul = CS.vi(tao("ul")); B.baiHoc.forEach(function (b) { ul.appendChild(tao("li", "", b)); }); hang.appendChild(ul); sec.appendChild(hang);
     if (B.viecTot) {
-      const v = tao("div", "bh-viec"); const p = tao("p"); const st = tao("strong", "", "Việc tốt tuần này: "); p.appendChild(st); p.appendChild(document.createTextNode(B.viecTot)); v.appendChild(p);
-      const ng = tao("div", "bh-ngay");
+      const v = tao("div", "bh-viec"); const p = tao("p"); const st = C(tao("strong"), "Việc tốt tuần này: ", "Good deed this week: "); p.appendChild(st); p.appendChild(CS.vi(tao("span", "", B.viecTot))); v.appendChild(p);
+      const ng = tao("div", "bh-ngay"); const NGAY_EN = ["Mon", "Tue", "Wed", "Thu", "Fri"];
       ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu"].forEach(function (n, i) {
-        const b = tao("button", "", n); b.type = "button"; b.setAttribute("aria-pressed", duLieu.ngay.indexOf(i) >= 0 ? "true" : "false");
+        const b = C(tao("button"), n, NGAY_EN[i]); b.type = "button"; b.setAttribute("aria-pressed", duLieu.ngay.indexOf(i) >= 0 ? "true" : "false");
         b.addEventListener("click", function () {
           const k = duLieu.ngay.indexOf(i); if (k >= 0) duLieu.ngay.splice(k, 1); else duLieu.ngay.push(i);
           b.setAttribute("aria-pressed", k >= 0 ? "false" : "true"); luu(); if (duLieu.ngay.length >= 3) datSao("viec");
         });
         ng.appendChild(b);
       });
-      v.appendChild(ng); sec.appendChild(v); coSao("viec", "Làm việc tốt 3 ngày");
+      v.appendChild(ng); sec.appendChild(v); coSao("viec", "Làm việc tốt 3 ngày", "Do the good deed on 3 days");
     }
-  } else thieu.push("Bài học cuộc sống và việc tốt tuần này");
+  } else thieu.push(["Bài học cuộc sống và việc tốt tuần này", "Life lessons and this week’s good deed"]);
 
   /* ---------- Phần đang soạn ---------- */
   if (thieu.length) {
     const sec = tao("section", "ttv-the bh-sap-co");
-    sec.appendChild(tao("h2", "ttv-tieu-de", "Sắp có ở bài này")).style.cssText = "font-size:1.2rem;margin:0 0 10px";
-    const ul = tao("ul"); thieu.forEach(function (t) { ul.appendChild(tao("li", "", t)); }); sec.appendChild(ul); khung.appendChild(sec);
+    sec.appendChild(C(tao("h2", "ttv-tieu-de"), "Sắp có ở bài này", "Coming soon in this lesson")).style.cssText = "font-size:1.2rem;margin:0 0 10px";
+    const ul = tao("ul"); thieu.forEach(function (t) { ul.appendChild(C(tao("li"), t[0], t[1])); }); sec.appendChild(ul); khung.appendChild(sec);
   }
 
   /* ---------- Tổng sao + chuyển khổ ---------- */
   const tong = tao("section", "ttv-the bh-tong");
-  tong.appendChild(tao("h2", "ttv-tieu-de", "Sao của em ở bài này")).style.fontSize = "1.3rem";
+  tong.appendChild(C(tao("h2", "ttv-tieu-de"), "Sao của em ở bài này", "Your stars in this lesson")).style.fontSize = "1.3rem";
   const oSao = tao("div"); const chuSao = tao("p"); tong.appendChild(oSao); tong.appendChild(chuSao); khung.appendChild(tong);
   function veSao() {
     oSao.textContent = ""; let co = 0;
     SAO.forEach(function (s) {
       const ok = !!duLieu.sao[s.id]; if (ok) co++;
-      const el = tao("span", ok ? "ttv-sao" : "ttv-sao ttv-sao-tat"); el.title = s.ten; el.setAttribute("role", "img"); el.setAttribute("aria-label", s.ten + (ok ? ": đã có sao" : ": chưa có sao"));
+      const el = tao("span", ok ? "ttv-sao" : "ttv-sao ttv-sao-tat"); el.title = T(s.ten, s.tenEn); el.setAttribute("role", "img"); el.setAttribute("aria-label", T(s.ten + (ok ? ": đã có sao" : ": chưa có sao"), s.tenEn + (ok ? ": star earned" : ": no star yet")));
       oSao.appendChild(el);
     });
-    chuSao.textContent = co === SAO.length ? "Giỏi quá! Em đã có đủ " + co + " sao." : "Em đã có " + co + "/" + SAO.length + " sao.";
+    chuSao.textContent = co === SAO.length ? T("Giỏi quá! Em đã có đủ " + co + " sao.", "Well done! You have all " + co + " stars.") : T("Em đã có " + co + "/" + SAO.length + " sao.", "You have " + co + "/" + SAO.length + " stars.");
     const xong = co === SAO.length && !thieu.length;
     if (xong !== !!duLieu.xong) { duLieu.xong = xong; luu(); }
   }
-  veSao();
+  veSao(); CS.khiDoi(veSao);
 
-  const chuyen = tao("nav", "bh-chuyen"); chuyen.setAttribute("aria-label", "Chuyển bài");
-  if (B.kho > 1) { const a = tao("a", "ttv-nut-phu", "← Bài " + (B.kho - 1)); a.href = "kho.html#" + BAI + "-" + (B.kho - 1); chuyen.appendChild(a); } else chuyen.appendChild(tao("span"));
-  if (B.kho < DS_BAI[BAI].tong) { const a = tao("a", "ttv-nut", "Bài " + (B.kho + 1) + " →"); a.href = "kho.html#" + BAI + "-" + (B.kho + 1); chuyen.appendChild(a); }
+  const chuyen = tao("nav", "bh-chuyen"); CS.tt(chuyen, "aria-label", "Chuyển bài", "Other lessons");
+  if (B.kho > 1) { const a = C(tao("a", "ttv-nut-phu"), "← Bài " + (B.kho - 1), "← Lesson " + (B.kho - 1)); a.href = "kho.html#" + BAI + "-" + (B.kho - 1); chuyen.appendChild(a); } else chuyen.appendChild(tao("span"));
+  if (B.kho < DS_BAI[BAI].tong) { const a = C(tao("a", "ttv-nut"), "Bài " + (B.kho + 1) + " →", "Lesson " + (B.kho + 1) + " →"); a.href = "kho.html#" + BAI + "-" + (B.kho + 1); chuyen.appendChild(a); }
   khung.appendChild(chuyen);
-  khung.appendChild(tao("p", "bh-nguon", B.nguon));
+  khung.appendChild(C(tao("p", "bh-nguon"), B.nguon, (B.nguon || "").replace("Thơ: ", "Poem: ").replace(", bài ", ", ").replace("Giảng và đọc thơ: ", "Lesson and poem reading: ")));
 }
 </script>
 </body>
