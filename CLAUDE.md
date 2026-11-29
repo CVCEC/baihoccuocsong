@@ -3,7 +3,10 @@
 Đọc tệp này trước khi sửa bất kỳ trang nào của trường. Trả lời và viết commit bằng tiếng Việt.
 
 ## Bối cảnh
-- Chương trình "Trường Tiếng Việt Của Em" của CVCEC – Canada Vietnam Cultural & Educational Council: nền tảng học tiếng Việt và văn hoá trên web, miễn phí, cho mọi lứa tuổi từ trẻ 5 tuổi tới người lớn. Người học chủ yếu là người nước ngoài và trẻ Việt kiều chưa nói được tiếng Việt (bắt đầu từ số 0). Phần lớn học trên iPad và điện thoại. CVCEC tự xây dựng và quản lý toàn bộ.
+- Chương trình "Trường Tiếng Việt Của Em" của CVCEC – Canada Vietnam Cultural & Educational Council: lớp tiếng Việt và văn hoá Việt trên web, dự án phi lợi nhuận. CVCEC tự xây dựng và quản lý toàn bộ.
+- Người học: từ trẻ em tới người lớn; nhóm chính là người nước ngoài học tiếng Việt, cùng con em người Việt ở nước ngoài. Phần lớn học trên iPad và điện thoại.
+- Chương trình tham chiếu Khung năng lực tiếng Việt dùng cho người nước ngoài (6 bậc, tương đương CEFR A1–C2), ban hành kèm theo Thông tư số 17/2015/TT-BGDĐT ngày 01/9/2015 của Bộ trưởng Bộ Giáo dục và Đào tạo. Chỉ ghi "tham chiếu"; không ghi "đạt chuẩn" hay "được công nhận".
+- Triết lý: "Tiên học lễ, hậu học văn" (thơ "Lên Sáu", "Lên Tám" của Tản Đà) và "Nhập gia tùy tục": học tiếng đi cùng yêu người Việt, trân trọng văn hoá Việt.
 - Cổng chính: https://vietclass.cvcec.org (kho CVCEC/cong-truong-tieng-viet), nhúng từng góc học trong khung iframe.
 
 ## Các trang (GitHub Pages, DNS tại Nhân Hòa, tên miền cvcec.org đã xác minh với GitHub)
@@ -37,17 +40,18 @@
 6. Trâu Con xưng "mình", gọi học sinh "các bạn"; hiền, ấm, chậm.
 7. Âm thanh: ưu tiên tệp giọng chuẩn của trường. Từ 17-11-2026, khi chưa có tệp thì TẠM dùng giọng máy của thiết bị, nhưng chỉ qua bộ mẫu: `TTV.phat({tep, chu})` (có tệp thì phát tệp, không có thì đọc `chu`) hoặc `TTV.giong.doc(chu)`. Không gọi speechSynthesis trực tiếp trong trang. Tên chữ cái đưa cho giọng máy theo âm (`TTV.giong.tenChuCai("b")` → "bờ"). Câu cần thu âm ghi vào kịch bản thu âm (am-thanh/ của kho mau-chung).
 8. Không đưa tên, logo Khai Minh Đức lên game và slide.
-9. Không hiện tên trẻ, phụ huynh. Triển lãm và Về Nhà Em chỉ để xem (hạn chế tải về) và có ghi chú điều khoản sử dụng, liên hệ contact@cvcec.org.
+9. Không hiện tên trẻ, phụ huynh. Triển lãm và Ẩm thực Việt (venhaem) chỉ để xem (hạn chế tải về) và có ghi chú điều khoản sử dụng, liên hệ contact@cvcec.org.
 10. Mỗi trang tối đa 1 GB; mỗi tệp dưới 25 MB. Hỏi tôi trước khi thêm video mới.
 11. Dùng tốt ở iPad (1024px) và điện thoại (390px); vùng chạm tối thiểu 44px.
+12. Người học nhiều lứa tuổi: lời hướng dẫn trung tính về tuổi, hợp cả trẻ em và người lớn; Trâu Con vẫn xưng "mình", gọi người học là "các bạn". Góc dành cho trẻ nhỏ giữ giọng thân thiện với trẻ; góc dành cho người lớn dùng giọng người lớn. Những phần chính có giải thích tiếng Anh (nút EN) cho người nước ngoài. Vẫn giữ quy tắc bảo vệ trẻ em (không hiện tên trẻ, không thu thập dữ liệu thừa; theo hướng dẫn của Văn phòng Ủy viên Quyền riêng tư Canada – OPC về quyền riêng tư của trẻ em) vì trẻ em vẫn là một nhóm người học.
 
 ## Lộ trình học (cập nhật 17-11-2026)
 - Hai hướng học tách bạch:
-  - "Làng học tập Trâu Con" cho trẻ dưới 15 tuổi: giữ nguyên các góc, học theo hứng thú; không hiện số thứ tự hay nhãn bậc. Thứ tự góc: Luyện nói – Luyện thanh, Tiếng Việt cơ bản, Văn hoá truyền thống, Ngữ pháp tiếng Việt, Khám phá Việt Nam, Hát cùng Trâu Con, Kho báu ca dao tục ngữ, Truyện cổ tích, Bài học cuộc sống.
-  - "Lộ trình theo khung năng lực" cho người học từ 15 tuổi: tab riêng của cổng (/lo-trinh/), xương sống là sách "Vui học tiếng Việt" Quyển 1–2, cùng với Về Nhà Em. Hai góc này có nhom: "lo-trinh" trong TTV_DANH_SACH. Sẽ mở rộng luyện nghe hội thoại, viết văn xuôi, chính tả, ngữ pháp nâng cao theo sườn Quyển 1–2 (soạn mẫu, duyệt rồi mới làm tiếp).
+  - "Làng học tập Trâu Con" cho trẻ dưới 15 tuổi: giữ nguyên các góc, học theo hứng thú; không hiện số thứ tự hay nhãn bậc. Thứ tự góc: Luyện nói – Luyện thanh, Tiếng Việt cơ bản, Văn hoá truyền thống, Ngữ pháp tiếng Việt, Khám phá Việt Nam, Hát cùng Trâu Con, Kho báu ca dao tục ngữ, Truyện cổ tích, Bài học cuộc sống, Ẩm thực Việt (venhaem, học tiếng Việt qua món ăn – chuyển từ Lộ trình sang Làng ngày 29-11-2026).
+  - "Lộ trình theo khung năng lực" cho người học từ 15 tuổi: tab riêng của cổng (/lo-trinh/), xương sống là sách "Vui học tiếng Việt" Quyển 1–2. Chỉ góc này có nhom: "lo-trinh" trong TTV_DANH_SACH (Ẩm thực Việt/venhaem đã chuyển sang Làng từ 29-11-2026). Sẽ mở rộng luyện nghe hội thoại, viết văn xuôi, chính tả, ngữ pháp nâng cao theo sườn Quyển 1–2 (soạn mẫu, duyệt rồi mới làm tiếp).
   - Triển lãm xem công khai, đứng cuối, ngoài hai nhóm.
-- Lộ trình đối chiếu Khung năng lực tiếng Việt dùng cho người nước ngoài (TT 17/2015/TT-BGDĐT): Bậc 0 Làm quen (chặng riêng của trường), Sơ cấp Bậc 1–2, Trung cấp Bậc 3–4. Ghi "tham chiếu", không gọi là chứng chỉ hay "đạt chuẩn".
-- Nguồn: v1/ttv-lo-trinh.js trong kho mau-chung (`TTV_LO_TRINH`): các bậc, câu "Mình làm được…" cho Nghe, Nói, Đọc, Viết. Tab Lộ trình chỉ dùng nhãn bài của vuihoc và venhaem; nhãn của các góc trong Làng giữ lại trong tệp nhưng không hiện cho trẻ.
+- Lộ trình đối chiếu Khung năng lực tiếng Việt dùng cho người nước ngoài (TT 17/2015/TT-BGDĐT): Bậc 0 Làm quen (chặng riêng của trường), Sơ cấp Bậc 1–2, Trung cấp Bậc 3–4, Cao cấp Bậc 5 (thêm 26-11-2026; bài Bậc 3–5 mới do CVCEC biên soạn, soạn mẫu, duyệt rồi mới làm tiếp). Ghi "tham chiếu", không gọi là chứng chỉ hay "đạt chuẩn".
+- Nguồn: v1/ttv-lo-trinh.js trong kho mau-chung (`TTV_LO_TRINH`): các bậc, câu "Mình làm được…" cho Nghe, Nói, Đọc, Viết. Tab Lộ trình chỉ dùng nhãn bài của vuihoc; nhãn của các góc trong Làng giữ lại trong tệp nhưng không hiện cho trẻ. KHÔNG trộn bài của các góc Làng học tập vào Lộ trình 15+ (CVCEC nhắc 26-11-2026). Lộ trình chỉ gồm Vui học tiếng Việt và các bài CVCEC phát triển mới (ngữ pháp, viết văn, viết thơ vè, luyện nghe) đến Bậc 5.
 - "Góc học tập của em" có hai loại: dưới 15 tuổi xem sao theo góc của Làng; 15+ xem tiến độ theo bậc và 4 kỹ năng của Lộ trình. Chọn theo nhóm tuổi trong hồ sơ; nhóm 13–17 tự chọn trên trang (lưu trên máy).
 - Nhóm người học dùng chung mã: "5-8", "9-14", "nguoi-lon".
 - Bậc 0–2 có lời hướng dẫn tiếng Anh (nút VI/EN), Bậc 3 trở đi giảm dần.
@@ -57,11 +61,15 @@
 - Chỉ người học có tài khoản và xem thành tích của mình (Góc học tập của em). Không làm chế độ, bảng theo dõi hay tài khoản riêng cho giáo viên, phụ huynh. Người dưới 13 tuổi do cha mẹ đăng ký và đồng ý (đã có ở cổng), nhưng không có trang theo dõi riêng cho cha mẹ.
 - Giáo viên chỉ có tab "Hoạt động" (gợi ý hoạt động trên lớp) của cổng; không làm thêm hướng dẫn giáo viên.
 - Góc học không tự ghi vào Firebase. Khi người học chơi xong một trò, góc học gọi `TTV.ghiKetQua({bai, hoatDong, soTroChoi, diem, diemToiDa, sao, thoiGianGiay})`; cổng ghi vào tài khoản.
-- Không thu ngày sinh, địa chỉ, số điện thoại, ảnh, giọng nói, vị trí. Luyện nói chỉ chạy trên máy. Không hiện tên thật.
+- Không thu ngày sinh, địa chỉ, số điện thoại, ảnh, bản ghi giọng nói, vị trí. Không hiện tên thật.
+- Luyện nói (theo Chính sách bảo mật 2026-11-29): Luyện thanh và Bảng âm chạy hoàn toàn trên máy. Luyện từ, Luyện câu, Hội thoại dùng nhận dạng giọng nói của trình duyệt (trình duyệt gửi giọng tới Google/Apple để đổi thành chữ; CVCEC không nhận, không lưu âm thanh) và tắt micro với hồ sơ dưới 13 tuổi. Không thêm chỗ nào gửi giọng nói đi mà chưa sửa Chính sách bảo mật.
 - Chỉ dùng dữ liệu cho nghiên cứu khi Chính sách bảo mật đã ghi mục đích này và người học (hoặc cha mẹ) đã đồng ý.
+- NGOẠI LỆ (CVCEC duyệt 29-11-2026): "Bảng theo dõi CVCEC" tại vietclass.cvcec.org/quan-tri/ chỉ mở cho tài khoản có trong admins/{uid}. Chỉ đọc; chỉ hiện số liệu tổng hợp, biệt danh và 6 ký tự đầu của mã tài khoản; KHÔNG hiện họ tên, email, tên gọi. Đây không phải bảng theo dõi cho giáo viên hay phụ huynh. Khi công bố, chỉ dùng số liệu gộp, bỏ nhóm dưới 10 người.
 
 ## Game bài học
 HTML/CSS/JS thuần; dữ liệu bài trong const BAI_HOC đầu script; chạm/kéo bằng Pointer Events; phản hồi "Đúng rồi!" / "Thử lại nhé"; xong một trò thì gọi `TTV.ghiKetQua(...)`.
+- Phản hồi thống nhất ở mọi góc (29-11-2026): nhãn chính "Đúng rồi!" / "Thử lại nhé" (EN "Correct!" / "Try again"); được thêm một câu gợi ý ngắn sau nhãn chính. 0 sao thì Trâu Con động viên, không khen.
+- Song ngữ: chữ hướng dẫn, nút, phản hồi theo TTV.ngonNgu() và sự kiện "ttv-ngon-ngu" (ở EN là tiếng Anh); chữ bài học giữ tiếng Việt (lang="vi").
 
 ## Cách làm việc
 - Trước khi sửa nhiều tệp, nêu kế hoạch ngắn và chờ tôi đồng ý.
