@@ -6,7 +6,7 @@ window.BAI_HOC = {
   19,
   20
  ],
- "tieuDe": "Sức khỏe của con là vàng ngọc của mẹ",
+ "tieuDe": "Sức khoẻ của con là vàng ngọc của mẹ",
  "chuDe": "Cha mẹ",
  "tho": [
   [

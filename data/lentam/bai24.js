@@ -106,7 +106,7 @@ window.BAI_HOC = {
   },
   {
    "nhom": 1,
-   "vi": "Anh chị em trong một nhà thân thiết như một chậu hoa. Hãy sống hòa thuận, thương yêu nhau để cha mẹ vui lòng.",
+   "vi": "Anh chị em trong một nhà thân thiết như một chậu hoa. Hãy sống hoà thuận, thương yêu nhau để cha mẹ vui lòng.",
    "en": "Brothers and sisters in one home are as close as one pot of flowers. Live kindly and lovingly together to make your parents happy."
   }
  ],
@@ -128,7 +128,7 @@ window.BAI_HOC = {
   },
   {
    "tu": "hữu ái",
-   "nghia": "thương yêu, hòa thuận như anh em, bạn bè thân",
+   "nghia": "thương yêu, hoà thuận như anh em, bạn bè thân",
    "en": "brotherly love, living in harmony"
   }
  ],
@@ -194,7 +194,7 @@ window.BAI_HOC = {
    "hoi": "“Hữu ái” nghĩa là gì?",
    "chon": [
     [
-     "Thương yêu, hòa thuận với nhau",
+     "Thương yêu, hoà thuận với nhau",
      "anh:cuoi:om|chi:vui|em:vui"
     ],
     [
@@ -221,12 +221,12 @@ window.BAI_HOC = {
      "noi:Của tớ!|anh:gian|em:khoc"
     ],
     [
-     "Các con hòa thuận, bảo nhau học hành",
+     "Các con hoà thuận, bảo nhau học hành",
      "chi:cuoi|em:vui|sach|me:vui"
     ]
    ],
    "dung": 2,
-   "giai": "Anh em hòa thuận là niềm vui lớn nhất của cha mẹ."
+   "giai": "Anh em hoà thuận là niềm vui lớn nhất của cha mẹ."
   }
  ],
  "viet": {
@@ -240,10 +240,10 @@ window.BAI_HOC = {
   "choi": [
    {
     "mo": "Hữu ái là",
-    "vd": "…thương yêu, hòa thuận với nhau."
+    "vd": "…thương yêu, hoà thuận với nhau."
    },
    {
-    "mo": "Khi anh chị em hòa thuận,",
+    "mo": "Khi anh chị em hoà thuận,",
     "vd": "…cha mẹ rất vui lòng."
    },
    {
@@ -257,7 +257,7 @@ window.BAI_HOC = {
     "Vì sao hoa lan, hoa cúc được quý?",
     "“Hoa tốt cây thêm quý” giống điều gì trong gia đình?",
     "Thế nào là sống hữu ái?",
-    "Em làm gì để anh chị em luôn hòa thuận?"
+    "Em làm gì để anh chị em luôn hoà thuận?"
    ],
    "tu": [
     "hoa lan",
@@ -267,7 +267,7 @@ window.BAI_HOC = {
     "chậu hoa",
     "thân tình",
     "hữu ái",
-    "hòa thuận",
+    "hoà thuận",
     "vui lòng"
    ]
   }

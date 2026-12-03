@@ -6,7 +6,7 @@ window.BAI_HOC = {
   5,
   6
  ],
- "tieuDe": "Bộ óc tốt và sự tiến hóa loài người",
+ "tieuDe": "Bộ óc tốt và sự tiến hoá loài người",
  "chuDe": "Con người và sự học",
  "tho": [
   [

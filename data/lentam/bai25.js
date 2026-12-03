@@ -236,7 +236,7 @@ window.BAI_HOC = {
     ]
    ],
    "dung": 0,
-   "giai": "Kính trọng người lớn, hòa nhã với anh chị em họ."
+   "giai": "Kính trọng người lớn, hoà nhã với anh chị em họ."
   }
  ],
  "viet": {
@@ -258,7 +258,7 @@ window.BAI_HOC = {
    },
    {
     "mo": "Khi gặp họ hàng, em",
-    "vd": "…khoanh tay chào và hỏi thăm sức khỏe."
+    "vd": "…khoanh tay chào và hỏi thăm sức khoẻ."
    }
   ],
   "la": {

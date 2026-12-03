@@ -254,7 +254,7 @@ window.BAI_HOC = {
    },
    {
     "mo": "Em hiếu thảo với ông bà bằng cách",
-    "vd": "…hỏi thăm sức khỏe và giúp ông bà việc nhỏ."
+    "vd": "…hỏi thăm sức khoẻ và giúp ông bà việc nhỏ."
    },
    {
     "mo": "Một người tốt là người",

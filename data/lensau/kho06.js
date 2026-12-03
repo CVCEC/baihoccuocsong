@@ -6,7 +6,7 @@ window.BAI_HOC = {
   11,
   12
  ],
- "tieuDe": "Biết thương nỗi lo của mẹ và giữ gìn sức khỏe",
+ "tieuDe": "Biết thương nỗi lo của mẹ và giữ gìn sức khoẻ",
  "chuDe": "Cha mẹ và chữ Hiếu",
  "tho": [
   [
