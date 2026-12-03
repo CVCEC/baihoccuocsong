@@ -34,7 +34,7 @@ window.DANH_SACH_LENTAM = [
    5,
    6
   ],
-  "tieuDe": "Bộ óc tốt và sự tiến hóa loài người",
+  "tieuDe": "Bộ óc tốt và sự tiến hoá loài người",
   "chuDe": "Con người và sự học",
   "cauDau": [
    "Rằng xưa giống người này",
@@ -132,7 +132,7 @@ window.DANH_SACH_LENTAM = [
    19,
    20
   ],
-  "tieuDe": "Sức khỏe của con là vàng ngọc của mẹ",
+  "tieuDe": "Sức khoẻ của con là vàng ngọc của mẹ",
   "chuDe": "Cha mẹ",
   "cauDau": [
    "Thân mẹ, mẹ coi thường",

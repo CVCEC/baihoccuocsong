@@ -166,7 +166,7 @@ window.BAI_HOC = {
    "hoi": "Với thầy cô, bạn bè ở trường, em cần thế nào?",
    "chon": [
     [
-     "Lễ phép, kính trọng, hòa nhã",
+     "Lễ phép, kính trọng, hoà nhã",
      "be::cui|co:cuoi|ban:vui"
     ],
     [

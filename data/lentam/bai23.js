@@ -106,7 +106,7 @@ window.BAI_HOC = {
   },
   {
    "nhom": 1,
-   "vi": "Nhìn hoa ta thấy: lan ra lan, cúc ra cúc, mỗi loài một vẻ, một hương. Cây khỏe thì hoa nở chen nhau thật nhiều.",
+   "vi": "Nhìn hoa ta thấy: lan ra lan, cúc ra cúc, mỗi loài một vẻ, một hương. Cây khoẻ thì hoa nở chen nhau thật nhiều.",
    "en": "Look at the flowers: orchids are orchids, chrysanthemums are chrysanthemums, each with its own look and scent. When the plant is healthy, the flowers bloom close together."
   }
  ],
@@ -275,7 +275,7 @@ window.BAI_HOC = {
  "baiHoc": [
   "Anh chị em cùng lớn lên trong một nhà.",
   "Như lan, như cúc mọc chung một chậu.",
-  "Cây tốt hoa nhiều – nhà hòa thuận thì hạnh phúc."
+  "Cây tốt hoa nhiều – nhà hoà thuận thì hạnh phúc."
  ],
  "baiHocEn": "Siblings grow up in the same home, like orchids and chrysanthemums in one pot. A healthy plant has many flowers – a peaceful home is a happy one.",
  "viecTot": "Tuần này, em cùng anh chị em (hoặc bố mẹ) chăm một chậu cây hay vẽ chung một bức tranh “chậu hoa gia đình”.",

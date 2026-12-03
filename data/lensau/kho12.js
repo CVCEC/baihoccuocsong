@@ -7,7 +7,7 @@ window.BAI_HOC = {
   24
  ],
  "tieuDe": "Bài học thiết thực về “phép vệ sinh”",
- "chuDe": "Giữ gìn sức khỏe",
+ "chuDe": "Giữ gìn sức khoẻ",
  "tho": [
   [
    [

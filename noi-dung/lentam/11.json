@@ -17,9 +17,9 @@
   {"hoi": "Cha mẹ vui mừng vì điều gì?", "chon": [["Vì con còn cả tương lai phía trước", "bo:vui|be:vui|me:vui|sao-nho"], ["Vì con không đi học", "be|giuong"], ["Vì con có nhiều đồ chơi", "bong|qua-tang"]], "dung": 0, "giai": "“Nuôi con mới lên tám, mừng con còn về sau.”"},
   {"hoi": "Nhà thơ ví các bạn nhỏ như cái gì?", "chon": [["Như hòn đá", "da"], ["Như lúa non xanh", "cay-lua"], ["Như mảnh sành", "manh-sanh"]], "dung": 1, "giai": "“Như lúa còn con gái, xanh xanh bên đường cái.”"},
   {"hoi": "“Một mai sẽ gặt hái” nghĩa là cha mẹ mong gì?", "chon": [["Con lớn lên thành người tốt, thành công", "be:cuoi:gio-tay|sao|bo:vui"], ["Con đi cắt lúa ngay", "cay-lua|be"], ["Con không cần lớn", "em:buon"]], "dung": 0, "giai": "Mùa gặt hái của cha mẹ là ngày con thành người tử tế, giỏi giang, hạnh phúc."},
-  {"hoi": "Để “lúa non” lớn tốt, các bạn nhỏ cần làm gì?", "chon": [["Lười biếng, chơi suốt ngày", "be|dien-thoai"], ["Chăm học, ăn ngủ điều độ, nghe lời cha mẹ", "be:cuoi|ban-hoc|bat-com"], ["Không ăn cơm", "bat-com|be:buon"]], "dung": 1, "giai": "Như lúa cần nắng, nước, phân bón; các bạn cần chăm học, khỏe mạnh, ngoan."}
+  {"hoi": "Để “lúa non” lớn tốt, các bạn nhỏ cần làm gì?", "chon": [["Lười biếng, chơi suốt ngày", "be|dien-thoai"], ["Chăm học, ăn ngủ điều độ, nghe lời cha mẹ", "be:cuoi|ban-hoc|bat-com"], ["Không ăn cơm", "bat-com|be:buon"]], "dung": 1, "giai": "Như lúa cần nắng, nước, phân bón; các bạn cần chăm học, khoẻ mạnh, ngoan."}
  ],
- "keBoMe": ["Hỏi bố mẹ: bố mẹ mong con sau này sẽ trở thành người thế nào?", "Vì sao nhà thơ ví các bạn nhỏ như “lúa còn con gái”?", "Con đã làm gì để mình lớn lên khỏe mạnh và giỏi giang như lúa xanh tốt?"],
+ "keBoMe": ["Hỏi bố mẹ: bố mẹ mong con sau này sẽ trở thành người thế nào?", "Vì sao nhà thơ ví các bạn nhỏ như “lúa còn con gái”?", "Con đã làm gì để mình lớn lên khoẻ mạnh và giỏi giang như lúa xanh tốt?"],
  "viet": {
   "mam": {"cau": "Sông bể chưa là đâu, cha mẹ ân tình [sâu]. Con như lúa còn con [gái]. Lúa xanh xanh bên đường [cái]. Một mai con sẽ gặt [hái].", "them": ["cạn", "vàng"]},
   "choi": [

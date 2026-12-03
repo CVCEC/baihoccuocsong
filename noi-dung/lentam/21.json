@@ -12,7 +12,7 @@
   {"tu": "xương thịt", "nghia": "ý nói ruột thịt, gắn bó như một cơ thể", "en": "flesh and bone – close family"}
  ],
  "cauHoi": [
-  {"hoi": "Thương cha mẹ thì phải đối xử với anh chị em thế nào?", "chon": [["Tranh giành, cãi nhau", "anh:gian|em:khoc"], ["Không chơi với nhau", "anh|em:buon"], ["Hòa thuận, yêu thương", "anh:cuoi|em:vui|chi:vui"]], "dung": 2, "giai": "“Suy lòng hiếu mẹ cha, ở với anh em ta.”"},
+  {"hoi": "Thương cha mẹ thì phải đối xử với anh chị em thế nào?", "chon": [["Tranh giành, cãi nhau", "anh:gian|em:khoc"], ["Không chơi với nhau", "anh|em:buon"], ["Hoà thuận, yêu thương", "anh:cuoi|em:vui|chi:vui"]], "dung": 2, "giai": "“Suy lòng hiếu mẹ cha, ở với anh em ta.”"},
   {"hoi": "Anh chị em ruột là những người thế nào?", "chon": [["Cùng cha mẹ sinh ra", "bo|anh|em|me"], ["Bạn cùng lớp", "ban|be"], ["Người hàng xóm", "nha"]], "dung": 0, "giai": "“Anh em, chị em ruột, cha mẹ cùng sinh ra.”"},
   {"hoi": "“Giọt máu cùng chung nhau” nghĩa là gì?", "chon": [["Anh chị em cùng một dòng máu gia đình", "anh|trai-tim|em"], ["Hay bị đứt tay", "thuoc"], ["Không giống nhau", "anh:gian"]], "dung": 0, "giai": "Dù sinh trước hay sau, anh chị em đều cùng một dòng máu."},
   {"hoi": "Khi em bị ngã đau, người anh thấy thế nào?", "chon": [["Vui vẻ cười to", "anh:cuoi"], ["Xót xa, đau lòng như chính mình", "em:khoc|anh:buon:om"], ["Không để ý", "anh|tivi"]], "dung": 1, "giai": "“Thân hình khác dầu khác, xương thịt đau cùng đau.”"},
@@ -28,8 +28,8 @@
   ],
   "la": {
    "de": "Viết đoạn văn 5–7 câu: Anh chị em trong nhà.",
-   "goiY": ["Nhà em có những anh chị em nào? (Nếu không có, kể về anh chị em họ.)", "Vì sao anh chị em phải thương nhau?", "Khi một người đau, người kia cảm thấy thế nào?", "Em sẽ làm gì để anh chị em luôn hòa thuận?"],
-   "tu": ["anh em ruột", "chị em", "cha mẹ sinh ra", "giọt máu", "ruột thịt", "thương nhau", "hòa thuận", "nhường nhịn", "chia sẻ"]
+   "goiY": ["Nhà em có những anh chị em nào? (Nếu không có, kể về anh chị em họ.)", "Vì sao anh chị em phải thương nhau?", "Khi một người đau, người kia cảm thấy thế nào?", "Em sẽ làm gì để anh chị em luôn hoà thuận?"],
+   "tu": ["anh em ruột", "chị em", "cha mẹ sinh ra", "giọt máu", "ruột thịt", "thương nhau", "hoà thuận", "nhường nhịn", "chia sẻ"]
   }
  },
  "baiHoc": ["Thương cha mẹ thì thương cả anh chị em.", "Anh chị em cùng cha mẹ, cùng một dòng máu.", "Một người đau, người kia cũng đau – phải bao bọc nhau."],

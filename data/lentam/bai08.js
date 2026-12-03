@@ -123,7 +123,7 @@ window.BAI_HOC = {
   },
   {
    "tu": "thân con",
-   "nghia": "cơ thể, sức khỏe của con",
+   "nghia": "cơ thể, sức khoẻ của con",
    "en": "the child's body and health"
   },
   {

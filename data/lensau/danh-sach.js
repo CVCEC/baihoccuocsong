@@ -76,7 +76,7 @@ window.DANH_SACH_KHO = [
    11,
    12
   ],
-  "tieuDe": "Biết thương nỗi lo của mẹ và giữ gìn sức khỏe",
+  "tieuDe": "Biết thương nỗi lo của mẹ và giữ gìn sức khoẻ",
   "chuDe": "Cha mẹ và chữ Hiếu",
   "cauDau": [
    "Con còn bé,",
@@ -161,7 +161,7 @@ window.DANH_SACH_KHO = [
    24
   ],
   "tieuDe": "Bài học thiết thực về “phép vệ sinh”",
-  "chuDe": "Giữ gìn sức khỏe",
+  "chuDe": "Giữ gìn sức khoẻ",
   "cauDau": [
    "Dạy con biết,",
    "Phép vệ sinh:"

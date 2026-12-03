@@ -150,7 +150,7 @@ window.BAI_HOC = {
      "anh|em:buon"
     ],
     [
-     "Hòa thuận, yêu thương",
+     "Hoà thuận, yêu thương",
      "anh:cuoi|em:vui|chi:vui"
     ]
    ],
@@ -262,7 +262,7 @@ window.BAI_HOC = {
     "Nhà em có những anh chị em nào? (Nếu không có, kể về anh chị em họ.)",
     "Vì sao anh chị em phải thương nhau?",
     "Khi một người đau, người kia cảm thấy thế nào?",
-    "Em sẽ làm gì để anh chị em luôn hòa thuận?"
+    "Em sẽ làm gì để anh chị em luôn hoà thuận?"
    ],
    "tu": [
     "anh em ruột",
@@ -271,7 +271,7 @@ window.BAI_HOC = {
     "giọt máu",
     "ruột thịt",
     "thương nhau",
-    "hòa thuận",
+    "hoà thuận",
     "nhường nhịn",
     "chia sẻ"
    ]

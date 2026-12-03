@@ -12,7 +12,7 @@
 <script src="js/hinh.js"></script>
 <script src="js/hinh-ghep.js"></script>
 <script src="js/canh-tap-the.js" defer></script>
-<script src="js/song-ngu.js"></script>
+<script src="js/song-ngu.js?v=2"></script>
 </head>
 <body class="ttv-trang">
 
@@ -70,7 +70,7 @@ function docLuu(k) { try { const s = localStorage.getItem(k); return s ? JSON.pa
 
 (function () {
   const sc = document.createElement("script");
-  sc.src = "data/" + BAI + "/" + DS_BAI[BAI].tep + so2(SO) + ".js";
+  sc.src = "data/" + BAI + "/" + DS_BAI[BAI].tep + so2(SO) + ".js?v=2";
   sc.onload = function () { veTrang(window.BAI_HOC); };
   sc.onerror = function () { $("khung").appendChild(C(tao("p", "ttv-the"), "Chưa tải được bài này. Các bạn thử lại sau nhé.", "This lesson could not be loaded. Please try again later.")); };
   document.head.appendChild(sc);

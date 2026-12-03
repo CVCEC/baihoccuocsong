@@ -61,7 +61,7 @@
     "Cha mẹ": "Parents",
     "Chữ Hiếu": "Filial love",
     "Con người và sự học": "People and learning",
-    "Giữ gìn sức khỏe": "Staying healthy",
+    "Giữ gìn sức khoẻ": "Staying healthy",
     "Học tập": "Learning",
     "Quê hương": "Homeland",
     "Thế giới quanh em": "The world around you",

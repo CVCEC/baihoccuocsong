@@ -236,7 +236,7 @@ window.BAI_HOC = {
     ]
    ],
    "dung": 1,
-   "giai": "Như lúa cần nắng, nước, phân bón; các bạn cần chăm học, khỏe mạnh, ngoan."
+   "giai": "Như lúa cần nắng, nước, phân bón; các bạn cần chăm học, khoẻ mạnh, ngoan."
   }
  ],
  "viet": {
@@ -292,7 +292,7 @@ window.BAI_HOC = {
  "keBoMe": [
   "Hỏi bố mẹ: bố mẹ mong con sau này sẽ trở thành người thế nào?",
   "Vì sao nhà thơ ví các bạn nhỏ như “lúa còn con gái”?",
-  "Con đã làm gì để mình lớn lên khỏe mạnh và giỏi giang như lúa xanh tốt?"
+  "Con đã làm gì để mình lớn lên khoẻ mạnh và giỏi giang như lúa xanh tốt?"
  ],
  "du": true,
  "video": {
