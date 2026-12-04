@@ -12,7 +12,6 @@ Chúng chạy trong máy làm việc của Claude (đường dẫn gốc `/home/
 - `ghep_noi_dung.py`: ghép `noi-dung/<bài thơ>/NN.json` (dịch xuôi, từ khó, câu hỏi, viết, bài học…) vào `data/`.
 - `kiem_hinh.py`: kiểm tra mã tranh ghép trong câu hỏi; `doc_bai.py`: in thơ và lời giảng một bài.
 - `kiem_tat_ca.py`, `chup.py`, `chup_bai.py`: mở từng bài trong trình duyệt ẩn để tìm lỗi và chụp màn hình.
-- `ve_tap_the.py`: vẽ lại banner khu tập thể (`js/canh-tap-the.js`).
 
 ## 3. Video Trâu Con (`video/`)
 1. `python3 tao_video.py lentam 33 --kich-ban` – in lời Trâu Con của bài (soạn tự động từ dữ liệu bài).
