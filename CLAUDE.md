@@ -33,11 +33,11 @@
 - Điện thoại: thanh 4 nút ở đáy (3 cửa + Guide book), ẩn khi đang học trong khung.
 
 ## Gamification, ít chữ (CVCEC duyệt 29-11-2026)
-- Mọi bài theo một vòng 5 bước: Nghe câu mục tiêu ("Mình làm được…", có nút loa) → Xem mẫu (hình động 2 giây) → Chơi 3–5 lượt ("Đúng rồi!" / "Thử lại nhé", gợi ý theo loại lỗi) → Sao 1–3 và quà văn hoá → "Bài tiếp" hoặc "Ôn lại" khi dưới 80%.
+- Mọi bài theo một vòng 5 bước: Nghe câu mục tiêu ("Hôm nay mình học: …"; góc người lớn "Hôm nay tôi học: …"; EN "Today’s lesson: …"; có nút loa – CVCEC 04-12-2026, không dùng "Mình làm được" ở đầu bài) → Xem mẫu (hình động 2 giây) → Chơi 3–5 lượt ("Đúng rồi!" / "Thử lại nhé", gợi ý theo loại lỗi) → Sao 1–3 và quà văn hoá → "Bài tiếp" hoặc "Ôn lại" khi dưới 80%.
 - Màn bài tối đa khoảng 7 chữ hướng dẫn; còn lại dùng biểu tượng của bộ mẫu, hình động mẫu, nút loa. Ở EN dòng chữ ngắn đó là tiếng Anh.
 - Phần thưởng: sao; bưu thiếp văn hoá (món ăn, lễ Tết, ca dao); ngôi làng Trâu Con lớn dần; "tuần học" (ví dụ 3/3 ngày, có ngày nghỉ không bị phạt) thay cho chuỗi ngày học; huy hiệu bậc cho 15+ ("tham chiếu", không gọi chứng chỉ).
 - Không làm: chuỗi ngày gây áp lực, tim/mạng, tiền ảo, mua trong ứng dụng, bảng xếp hạng bật sẵn. Thước đo chính là ngưỡng thành thạo 80% và ôn theo mốc 1–3–7–21 ngày, không phải XP.
-- Trẻ dưới 15 tuổi: tranh to, nhân vật, âm vui. Người lớn: cùng vòng học nhưng gọn, hiện câu "Mình làm được…" và tiến độ 4 kỹ năng, không trẻ con hoá.
+- Trẻ dưới 15 tuổi: tranh to, nhân vật, âm vui. Người lớn: cùng vòng học nhưng gọn, hiện câu mục tiêu "Hôm nay tôi học: …" và tiến độ 4 kỹ năng, không trẻ con hoá.
 
 ## Phong cách "Làng Trâu Con"
 - Làng quê Việt kiểu sách tranh phẳng; thẻ trắng bo góc lớn; nút viên thuốc; chữ tròn, đậm.
@@ -59,7 +59,7 @@
 6. Trâu Con xưng "mình", gọi học sinh "các bạn"; hiền, ấm, chậm.
 7. Âm thanh: ưu tiên tệp giọng chuẩn của trường. Từ 17-11-2026, khi chưa có tệp thì TẠM dùng giọng máy của thiết bị, nhưng chỉ qua bộ mẫu: `TTV.phat({tep, chu})` (có tệp thì phát tệp, không có thì đọc `chu`) hoặc `TTV.giong.doc(chu)`. Không gọi speechSynthesis trực tiếp trong trang. Tên chữ cái đưa cho giọng máy theo âm (`TTV.giong.tenChuCai("b")` → "bờ"). Câu cần thu âm ghi vào kịch bản thu âm (am-thanh/ của kho mau-chung).
 8. Không đưa tên, logo Khai Minh Đức lên game và slide.
-9. Không hiện tên trẻ, phụ huynh. Triển lãm và Ẩm thực Việt (venhaem) chỉ để xem (hạn chế tải về) và có ghi chú điều khoản sử dụng, liên hệ contact@cvcec.org.
+9. Không hiện tên trẻ, phụ huynh. Triển lãm và Ẩm thực Việt (venhaem) chỉ để xem (hạn chế tải về). Lưu ý / quyền sử dụng tài liệu KHÔNG đặt ở chân trang các góc (CVCEC 04-12-2026): nằm ở Chính sách bảo mật của cổng (/bao-mat/#quyen-su-dung) và khối "Lưu ý sử dụng" đầu Sổ tay; liên hệ contact@cvcec.org.
 10. Không gọi Google Fonts: phông tự lưu ở mau.cvcec.org/v1/phong/ qua cvcec-chung.css (để không gửi địa chỉ IP người học ra ngoài). Mỗi trang tối đa 1 GB; mỗi tệp dưới 25 MB. Hỏi tôi trước khi thêm video mới.
 11. Dùng tốt ở iPad (1024px) và điện thoại (390px); vùng chạm tối thiểu 44px.
 12. Người học nhiều lứa tuổi: lời hướng dẫn trung tính về tuổi, hợp cả trẻ em và người lớn; Trâu Con vẫn xưng "mình", gọi người học là "các bạn". Góc dành cho trẻ nhỏ giữ giọng thân thiện với trẻ; góc dành cho người lớn dùng giọng người lớn. Những phần chính có giải thích tiếng Anh (nút EN) cho người nước ngoài. Vẫn giữ quy tắc bảo vệ trẻ em (không hiện tên trẻ, không thu thập dữ liệu thừa; theo hướng dẫn của Văn phòng Ủy viên Quyền riêng tư Canada – OPC về quyền riêng tư của trẻ em) vì trẻ em vẫn là một nhóm người học.
