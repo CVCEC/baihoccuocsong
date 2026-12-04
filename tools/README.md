@@ -21,3 +21,10 @@ Chúng chạy trong máy làm việc của Claude (đường dẫn gốc `/home/
 5. `python3 tao_video.py lentam 33 --xuat` – dựng video 1920×1080, 30 khung/giây vào `video/`, kèm ảnh bìa; rồi `python3 ../gan_video.py` để gắn vào dữ liệu bài.
 
 `bai.html` là trang dựng hình (cần thư mục `assets/` ảnh Trâu Con chính thức và `fonts/` lấy từ CVCEC/mau-chung, cùng `cvcec-chung.css`). Màu góc lấy từ `TTV_DANH_SACH`.
+
+## 4. Video giới thiệu góc (`video/gioi-thieu.mp4`, Đợt 6 – CVCEC 04-12-2026)
+- Kịch bản: `tools/video/gioi-thieu/kich-ban.json` (lời Trâu Con VI/EN, đoạn cô Hà đọc thơ lấy từ `audio/` theo mốc trong `data/`).
+- Một lệnh dựng lại: `node tools/video/gioi-thieu/dung-video.js` (cần Playwright, ffmpeg; biến `MAU_CHUNG` trỏ tới kho mau-chung có `v1/phong/`). Ra `video/gioi-thieu.mp4`, `.jpg`, `.vi.vtt`, `.en.vtt`; trang chủ đọc ở `data/gioi-thieu.js`.
+- Cảnh vẽ 2D: `tools/video/gioi-thieu/canh.html` (tranh lớp học làng quê `js/tranh-lop-hoc.js`, cảnh trong lớp có câu đối "Tiên học lễ – Hậu học văn", cánh đồng; tranh ghép `js/hinh-ghep.js`; Trâu Con là ảnh chính thức).
+- Nhạc tự soạn bằng mã trong `dung-video.js` (ngũ cung, đàn tranh – sáo – mõ giả lập).
+- Giọng Trâu Con: `tools/video/gioi-thieu/giong/<số>.wav`. Câu 01, 08, 14 cắt từ video bài giảng Lên Sáu bài 1 (giọng Elio); các câu khác chờ đọc – danh sách ở `giong-ai/can-doc.tsv`, cách làm ở `giong-ai/README.md`.
