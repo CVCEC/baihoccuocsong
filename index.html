@@ -11,6 +11,7 @@
 <script src="js/song-ngu.js?v=2"></script>
 <script src="data/lensau/danh-sach.js?v=2"></script>
 <script src="data/lentam/danh-sach.js?v=2"></script>
+<script src="data/gioi-thieu.js?v=1"></script>
 <style>
   .gt { margin-top: -86px; position: relative; z-index: 2; }
   .ds-dau { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin: 0 0 14px; }
@@ -38,6 +39,75 @@
   .sap { display: flex; align-items: center; gap: 16px; }
   .sap img { height: 90px; width: auto; }
   @media (max-width: 600px) { .sap { flex-direction: column; text-align: center; } }
+  .sap[hidden] { display: none; }
+  /* ---------- Giới thiệu có hình (CVCEC 04-12-2026) ---------- */
+  .gt-tranh { position: relative; margin: -4px -4px 16px; border-radius: 18px; overflow: hidden; background: var(--ttv-troi); }
+  .gt-tranh svg { display: block; width: 100%; height: auto; }
+  .gt-tranh img { position: absolute; left: 3%; bottom: 5%; height: 64%; width: auto; }
+  .gt-tranh .troi { fill: var(--ttv-troi); }
+  .gt-tranh .mat-troi { fill: var(--ttv-mat-troi); }
+  .gt-tranh .may { fill: var(--ttv-may); }
+  .gt-tranh .doi-xa { fill: var(--ttv-lua-sang); }
+  .gt-tranh .doi-gan { fill: var(--ttv-lua); }
+  .gt-tranh .dat { fill: color-mix(in srgb, var(--ttv-kem-rom) 70%, var(--ttv-nen)); }
+  .gt-tranh .tuong { fill: var(--ttv-kem-rom); }
+  .gt-tranh .tuong-toi { fill: color-mix(in srgb, var(--ttv-kem-rom) 75%, var(--ttv-chinh-dam)); }
+  .gt-tranh .mai { fill: var(--ttv-chinh); }
+  .gt-tranh .mai-dam { fill: var(--ttv-chinh-dam); }
+  .gt-tranh .cua { fill: color-mix(in srgb, var(--ttv-chinh-dam) 70%, var(--ttv-chu)); }
+  .gt-tranh .bang { fill: color-mix(in srgb, var(--ttv-lua-dam) 45%, var(--ttv-chu)); }
+  .gt-tranh .phan { stroke: var(--ttv-the); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+  .gt-tranh .bien { fill: var(--ttv-the); stroke: var(--ttv-chinh-dam); stroke-width: 2; }
+  .gt-tranh .chu-bien { fill: var(--ttv-chinh-dam); font: 800 15px var(--ttv-phong-tieu-de); }
+  .gt-tranh .tre { fill: var(--ttv-lua-dam); }
+  .gt-tranh .than-tre { stroke: var(--ttv-goc-dam); stroke-width: 5; stroke-linecap: round; }
+  .gt-tranh .tan-cay { fill: var(--ttv-lua-dam); }
+  .gt-tranh .than-cay { fill: var(--ttv-chinh-dam); }
+  .gt-tranh .go { fill: color-mix(in srgb, var(--ttv-chinh-dam) 80%, var(--ttv-kem-rom)); }
+  .gt-tranh .go-dam { fill: var(--ttv-chinh-dam); }
+  .gt-tranh .giay { fill: var(--ttv-the); stroke: var(--ttv-vien); stroke-width: 2; }
+  .gt-tranh .dong-tho { stroke: var(--ttv-chu-mo); stroke-width: 3; stroke-linecap: round; }
+  .gt-tranh .chu-sach { fill: var(--ttv-goc-dam); font: 800 13px var(--ttv-phong-tieu-de); }
+  .gt-tranh .nghien { fill: color-mix(in srgb, var(--ttv-chu) 80%, var(--ttv-the)); }
+  .gt-tranh .muc { fill: var(--ttv-chu); }
+  .gt-tranh .can-but { fill: var(--ttv-sao); }
+  .gt-tranh .ngoi-but { fill: var(--ttv-chu); }
+  .gt-tranh .cuon-thu { fill: var(--ttv-the); stroke: var(--ttv-goc-dam); stroke-width: 2; }
+  .gt-tranh .truc { fill: var(--ttv-goc-dam); }
+  .gt-tranh .chu-thu { fill: var(--ttv-chinh-dam); font: 800 12px var(--ttv-phong-tap-doc); }
+  .gt-tranh .hoa { fill: var(--ttv-sao); }
+  .gt-dau { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin: 0 0 8px; }
+  .gt-dau h2 { font-size: 1.35rem; margin: 0; }
+  .gt-mo { margin: 0 0 14px; font-size: 1.08rem; line-height: 1.5; }
+  .gt-luoi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .gt-luoi { grid-template-columns: 1fr; } }
+  .gt-o { background: var(--ttv-goc-nhat); border-radius: 18px; padding: 12px 14px; }
+  .gt-o h3 { font-family: var(--ttv-phong-tieu-de); font-size: 1.02rem; margin: 0 0 6px; color: var(--ttv-goc-dam); display: flex; align-items: center; gap: 6px; }
+  .gt-o p { margin: 0; line-height: 1.45; }
+  .gt-chip { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .gt-chip li { display: inline-flex; align-items: center; gap: 6px; background: var(--ttv-the); border-radius: 999px; padding: 4px 12px 4px 8px; font-weight: 700; font-size: .95rem; }
+  .gt-chip .ttv-bt, .gt-o h3 .ttv-bt, .hd-o .ttv-bt { width: 20px; height: 20px; color: var(--ttv-goc-dam); flex: 0 0 auto; }
+  /* Dàn trang nội dung */
+  .dt h2 { font-size: 1.35rem; margin: 0 0 12px; }
+  .dt h3 { font-family: var(--ttv-phong-tieu-de); font-size: 1.08rem; margin: 18px 0 10px; }
+  .dt-tho { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .dt-tho { grid-template-columns: 1fr; } }
+  .the-tho { display: flex; gap: 12px; align-items: center; background: var(--ttv-goc-nhat); border-radius: 22px; padding: 12px 14px; border-bottom: 6px solid var(--ttv-goc); }
+  .the-tho img { height: 92px; width: auto; flex: 0 0 auto; }
+  .the-tho .ten-tho { font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.3rem; margin: 0; color: var(--ttv-goc-dam); }
+  .the-tho p { margin: 2px 0 8px; font-weight: 700; color: var(--ttv-chu-phu); }
+  .the-tho .tien-do { font-size: .9rem; }
+  .the-tho button { min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 0; background: var(--ttv-goc-dam); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+  .hd-ds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .hd-o { display: flex; align-items: center; gap: 10px; border: 2px solid var(--ttv-vien); border-radius: 16px; padding: 8px 10px; font-weight: 700; line-height: 1.25; background: var(--ttv-the); }
+  .hd-o .bt { display: inline-flex; width: 38px; height: 38px; border-radius: 50%; background: var(--ttv-goc-nhat); align-items: center; justify-content: center; flex: 0 0 auto; }
+  .dt-ghi { margin: 10px 0 0; color: var(--ttv-chu-phu); font-size: .95rem; display: flex; align-items: center; gap: 6px; }
+  .dt-ghi .ttv-bt { width: 18px; height: 18px; color: var(--ttv-sao); }
+  /* Video giới thiệu */
+  .vd h2 { font-size: 1.2rem; margin: 0 0 10px; }
+  .vd video { display: block; width: 100%; border-radius: 16px; background: var(--ttv-chu); }
+  .vd-cho { display: flex; align-items: center; gap: 12px; border: 2px dashed var(--ttv-vien); border-radius: 16px; padding: 10px 14px; color: var(--ttv-chu-phu); font-weight: 700; }
+  .vd-cho .bt { display: inline-flex; width: 44px; height: 44px; border-radius: 50%; background: var(--ttv-goc-nhat); align-items: center; justify-content: center; color: var(--ttv-goc-dam); flex: 0 0 auto; }
 </style>
 </head>
 <body class="ttv-trang">
@@ -55,12 +125,139 @@
 
 <main data-ttv-nen="don-gian">
   <div class="bh-khung">
-    <!-- Bấm vào góc học thì thấy ngay danh sách bài. Lời giới thiệu bài thơ, cách học mỗi bài và lời nhắn "Nâng cao"
-         chuyển sang Sổ tay hướng dẫn của cổng (CVCEC duyệt 30-11-2026). -->
-    <section class="ttv-the gt" aria-labelledby="t-ds">
+    <!-- Lời giới thiệu bài thơ, cách học mỗi bài và lời nhắn "Nâng cao" ở Sổ tay hướng dẫn của cổng (CVCEC duyệt 30-11-2026).
+         Trang chủ chỉ có giới thiệu ngắn có hình, dàn trang nội dung và danh sách bài (CVCEC 04-12-2026). -->
+    <!-- Giới thiệu có hình (CVCEC 04-12-2026): góc này là gì, để làm gì, học được gì. Hướng dẫn cách học vẫn ở Sổ tay. -->
+    <section class="ttv-the gt" aria-labelledby="t-gt">
+      <div class="gt-tranh">
+        <svg viewBox="0 0 800 300" aria-hidden="true" focusable="false" lang="vi" xmlns="http://www.w3.org/2000/svg">
+          <rect class="troi" width="800" height="300"/>
+          <circle class="mat-troi" cx="705" cy="62" r="34"/>
+          <path class="may" d="M560 70a18 18 0 0 1 34-8 14 14 0 0 1 24 10h-58z"/>
+          <path class="may" d="M250 52a16 16 0 0 1 30-7 12 12 0 0 1 21 9h-51z"/>
+          <path class="doi-xa" d="M0 205 C120 160 230 175 330 195 S560 150 800 190 V300 H0z"/>
+          <path class="doi-gan" d="M0 232 C150 212 300 222 420 230 S650 214 800 226 V300 H0z"/>
+          <rect class="dat" y="246" width="800" height="54"/>
+          <!-- khóm tre -->
+          <g>
+            <line class="than-tre" x1="352" y1="236" x2="340" y2="96"/>
+            <line class="than-tre" x1="366" y1="236" x2="372" y2="84"/>
+            <line class="than-tre" x1="380" y1="236" x2="398" y2="110"/>
+            <ellipse class="tre" cx="336" cy="104" rx="22" ry="9" transform="rotate(-25 336 104)"/>
+            <ellipse class="tre" cx="376" cy="90" rx="24" ry="9" transform="rotate(20 376 90)"/>
+            <ellipse class="tre" cx="400" cy="118" rx="20" ry="8" transform="rotate(35 400 118)"/>
+            <ellipse class="tre" cx="350" cy="140" rx="18" ry="7" transform="rotate(-30 350 140)"/>
+            <ellipse class="tre" cx="384" cy="150" rx="18" ry="7" transform="rotate(25 384 150)"/>
+          </g>
+          <!-- lớp học làng quê -->
+          <rect class="tuong" x="420" y="140" width="240" height="96"/>
+          <rect class="tuong-toi" x="420" y="140" width="240" height="10"/>
+          <polygon class="mai" points="402,148 540,82 678,148"/>
+          <polygon class="mai-dam" points="402,148 678,148 668,158 412,158"/>
+          <rect class="bien" x="494" y="104" width="92" height="24" rx="6"/>
+          <text class="chu-bien" x="540" y="121" text-anchor="middle">Lớp học</text>
+          <rect class="bang" x="436" y="168" width="64" height="44" rx="4"/>
+          <path class="phan" d="M446 182h30M446 194h40M446 204h22"/>
+          <rect class="cua" x="520" y="172" width="40" height="64" rx="3"/>
+          <rect class="bang" x="580" y="168" width="64" height="44" rx="4"/>
+          <path class="phan" d="M612 172v40M580 190h64"/>
+          <!-- cây bên phải -->
+          <rect class="than-cay" x="724" y="176" width="12" height="62" rx="4"/>
+          <circle class="tan-cay" cx="730" cy="164" r="34"/>
+          <circle class="hoa" cx="716" cy="152" r="4"/><circle class="hoa" cx="744" cy="170" r="4"/><circle class="hoa" cx="728" cy="140" r="4"/>
+          <!-- cuộn thư treo -->
+          <rect class="truc" x="670" y="196" width="40" height="5" rx="2"/>
+          <rect class="cuon-thu" x="674" y="200" width="32" height="52" rx="2"/>
+          <rect class="truc" x="670" y="250" width="40" height="5" rx="2"/>
+          <text class="chu-thu" x="690" y="220" text-anchor="middle">Lễ</text>
+          <text class="chu-thu" x="690" y="240" text-anchor="middle">Văn</text>
+          <!-- án thư: sách thơ, nghiên mực, bút lông -->
+          <rect class="go" x="160" y="246" width="300" height="14" rx="4"/>
+          <rect class="go-dam" x="176" y="260" width="12" height="32" rx="3"/>
+          <rect class="go-dam" x="432" y="260" width="12" height="32" rx="3"/>
+          <path class="giay" d="M210 246 L218 196 Q250 188 282 200 L282 246 Q250 236 210 246z"/>
+          <path class="giay" d="M354 246 L346 196 Q314 188 282 200 L282 246 Q314 236 354 246z"/>
+          <text class="chu-sach" x="250" y="212" text-anchor="middle">Lên Sáu</text>
+          <text class="chu-sach" x="316" y="212" text-anchor="middle">Lên Tám</text>
+          <path class="dong-tho" d="M228 222h40M226 232h44M294 222h40M296 232h36"/>
+          <rect class="nghien" x="370" y="232" width="62" height="14" rx="6"/>
+          <ellipse class="muc" cx="390" cy="238" rx="12" ry="4"/>
+          <rect class="muc" x="414" y="222" width="10" height="16" rx="2"/>
+          <g transform="rotate(-28 404 222)">
+            <rect class="can-but" x="378" y="218" width="58" height="6" rx="3"/>
+            <path class="ngoi-but" d="M436 216 l18 5 -18 5z"/>
+          </g>
+        </svg>
+        <img src="assets/trau-reading.png" alt="Trâu Con đọc sách" data-en-alt="Trâu Con reading a book">
+      </div>
+      <div class="gt-dau">
+        <h2 id="t-gt" class="ttv-tieu-de" data-en="What is this corner?">Góc học này là gì?</h2>
+        <a class="ttv-nut-phu ttv-nut-nho" href="https://vietclass.cvcec.org/guide-book/#goc-cuocsong" data-ttv-so-tay="cuocsong" data-en="Guide book">Sổ tay hướng dẫn</a>
+      </div>
+      <p class="gt-mo" data-en="Learn two poems by the poet Tản Đà: “Lên Sáu” (Turning Six) and “Lên Tám” (Turning Eight).">Học hai bài thơ “Lên Sáu” và “Lên Tám” của nhà thơ Tản Đà.</p>
+      <div class="gt-luoi">
+        <div class="gt-o">
+          <h3><span data-ttv-bt="muc-tieu"></span><span data-en="Why learn">Để làm gì</span></h3>
+          <p data-en="Tiên học lễ, hậu học văn – first manners, then letters: being polite, loving your parents, studying hard, loving Vietnamese.">Tiên học lễ, hậu học văn: lễ phép, hiếu thảo, chăm học, yêu tiếng Việt.</p>
+        </div>
+        <div class="gt-o">
+          <h3><span data-ttv-bt="cup"></span><span data-en="What you gain">Học được gì</span></h3>
+          <ul class="gt-chip">
+            <li><span data-ttv-bt="sach"></span><span data-en="New words">Từ mới</span></li>
+            <li><span data-ttv-bt="nhac"></span><span data-en="Poem rhythm">Nhịp thơ</span></li>
+            <li><span data-ttv-bt="nguoi-lon"></span><span data-en="Good manners">Cách cư xử</span></li>
+            <li><span data-ttv-bt="loa"></span><span data-en="Reading aloud">Đọc to</span></li>
+            <li><span data-ttv-bt="la-ban"></span><span data-en="Vietnamese culture">Hiểu văn hoá</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dàn trang nội dung: góc gồm hai bài thơ; mỗi bài có các hoạt động như trong kho.html (coSao). -->
+    <section class="ttv-the dt" aria-labelledby="t-dt">
+      <h2 id="t-dt" class="ttv-tieu-de" data-en="What’s inside">Trong góc có gì?</h2>
+      <div class="dt-tho">
+        <div class="the-tho">
+          <img src="assets/trau-listening.png" alt="">
+          <div>
+            <p class="ten-tho" lang="vi">Lên Sáu</p>
+            <p data-en="18 lessons · 2 verses each">18 bài · mỗi bài 2 khổ</p>
+            <p class="tien-do" id="td-lensau"></p>
+            <button type="button" data-xem="lensau" data-en="See the lessons">Xem các bài</button>
+          </div>
+        </div>
+        <div class="the-tho">
+          <img src="assets/trau-thinking.png" alt="">
+          <div>
+            <p class="ten-tho" lang="vi">Lên Tám</p>
+            <p data-en="32 lessons · 2 verses each">32 bài · mỗi bài 2 khổ</p>
+            <p class="tien-do" id="td-lentam"></p>
+            <button type="button" data-xem="lentam" data-en="See the lessons">Xem các bài</button>
+          </div>
+        </div>
+      </div>
+      <h3 data-en="Each lesson has">Mỗi bài có</h3>
+      <ul class="hd-ds">
+        <li class="hd-o"><span class="bt" data-ttv-bt="loa"></span><span data-en="Cô Hà reads the poem">Cô Hà đọc thơ</span></li>
+        <li class="hd-o"><span class="bt" data-ttv-bt="phat"></span><span data-en="Lesson video">Video bài giảng</span></li>
+        <li class="hd-o"><span class="bt" data-ttv-bt="sach"></span><span data-en="Hard words">Từ khó</span></li>
+        <li class="hd-o"><span class="bt" data-ttv-bt="noi"></span><span data-en="Cô Hà explains">Lời giảng</span></li>
+        <li class="hd-o"><span class="bt" data-ttv-bt="goi-y"></span><span data-en="Questions">Câu hỏi</span></li>
+        <li class="hd-o"><span class="bt" data-ttv-bt="but"></span><span data-en="Writing">Viết</span></li>
+        <li class="hd-o"><span class="bt" data-ttv-bt="mam"></span><span data-en="Good deed">Việc tốt</span></li>
+      </ul>
+      <p class="dt-ghi"><span data-ttv-bt="sao"></span><span data-en="One star for each activity">Mỗi hoạt động một sao</span></p>
+    </section>
+
+    <!-- Video giới thiệu (Đợt 6): điền đường dẫn ở data/gioi-thieu.js -->
+    <section class="ttv-the vd" id="vd-gt" aria-labelledby="t-vd" hidden>
+      <h2 id="t-vd" class="ttv-tieu-de" data-en="Introduction video">Video giới thiệu</h2>
+      <div id="vd-noi"></div>
+    </section>
+
+    <section class="ttv-the" id="chon-bai" aria-labelledby="t-ds">
       <div class="ds-dau">
         <h2 id="t-ds" class="ttv-tieu-de" data-en="Choose a lesson">Chọn bài</h2>
-        <a class="ttv-nut-phu ttv-nut-nho" href="https://vietclass.cvcec.org/guide-book/#goc-cuocsong" data-ttv-so-tay="cuocsong" data-en="Guide book">Sổ tay hướng dẫn</a>
       </div>
       <div class="chon-bai" role="tablist" aria-label="Chọn bài thơ" data-en-aria-label="Choose a poem">
         <button type="button" role="tab" data-bai="lensau" aria-selected="true" lang="vi">Lên Sáu</button>
@@ -96,6 +293,38 @@ const THO = {
 };
 let BAI = (location.hash || "").replace("#", "");
 if (!THO[BAI]) BAI = "lensau";
+document.querySelectorAll("[data-xem]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    BAI = b.dataset.xem;
+    try { history.replaceState(null, "", "#" + BAI); } catch (e) {}
+    ve();
+    document.getElementById("chon-bai").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+/* Tiến độ trên thẻ bài thơ: chỉ đọc khoá cuocsong:… đã có. */
+function veTienDo() {
+  Object.keys(THO).forEach(function (b) {
+    const ds = THO[b].ds; let xong = 0, sao = 0;
+    ds.forEach(function (k) { const l = docLuu(khoaKho(b, k.kho)); if (l && l.xong) xong++; if (l && l.sao) sao += Object.keys(l.sao).length; });
+    const el = document.getElementById("td-" + b);
+    if (!sao) { CS.chu(el, "Chưa học bài nào", "Not started yet"); return; }
+    CS.chu(el, "★ " + sao + " sao · " + xong + "/" + ds.length + " bài xong", "★ " + sao + (sao === 1 ? " star" : " stars") + " · " + xong + "/" + ds.length + " lessons done");
+  });
+}
+/* Video giới thiệu: data/gioi-thieu.js (video: null → khung "đang cập nhật" hoặc ẩn). */
+(function () {
+  const G = window.CS_GIOI_THIEU || {}; const sec = document.getElementById("vd-gt"), noi = document.getElementById("vd-noi");
+  if (G.video) {
+    const v = tao("video"); v.src = G.video; v.controls = true; v.preload = "none"; v.playsInline = true;
+    v.setAttribute("controlslist", "nodownload"); v.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    if (G.anhBia) v.poster = G.anhBia;
+    noi.appendChild(v); sec.hidden = false;
+  } else if (G.hienKhungCho !== false) {
+    const d = tao("div", "vd-cho"); const bt = tao("span", "bt"); bt.setAttribute("data-ttv-bt", "phat"); d.appendChild(bt);
+    d.appendChild(CS.chu(tao("span"), "Video giới thiệu đang cập nhật", "Introduction video coming soon"));
+    noi.appendChild(d); sec.hidden = false;
+  }
+})();
 document.querySelectorAll(".chon-bai button").forEach(function (b) {
   b.addEventListener("click", function () {
     BAI = b.dataset.bai;
@@ -130,6 +359,7 @@ CS.quet();
 CS.khiDoi(function () { document.title = CS.t("Bài học cuộc sống – Trường Tiếng Việt Của Em", "Life Lessons – Trường Tiếng Việt Của Em"); });
 CS.capNhat();
 ve();
+veTienDo();
 </script>
 </body>
 </html>
