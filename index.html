@@ -11,7 +11,7 @@
 <script src="js/song-ngu.js?v=2"></script>
 <script src="data/lensau/danh-sach.js?v=2"></script>
 <script src="data/lentam/danh-sach.js?v=2"></script>
-<script src="data/gioi-thieu.js?v=1"></script>
+<script src="data/gioi-thieu.js?v=2"></script>
 <style>
   .ds-dau { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin: 0 0 14px; }
   .ds-dau h2 { font-size: 1.35rem; margin: 0; }
@@ -222,9 +222,23 @@ function veTienDo() {
 (function () {
   const G = window.CS_GIOI_THIEU || {}; const sec = document.getElementById("vd-gt"), noi = document.getElementById("vd-noi");
   if (G.video) {
-    const v = tao("video"); v.src = G.video; v.controls = true; v.preload = "none"; v.playsInline = true;
-    v.setAttribute("controlslist", "nodownload"); v.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    /* Không nút tải về, không hình-trong-hình; chỉ phát khi người học bấm (không tự phát). */
+    const v = tao("video"); v.src = G.video; v.controls = true; v.preload = "metadata"; v.playsInline = true;
+    v.setAttribute("playsinline", ""); v.setAttribute("controlslist", "nodownload noremoteplayback"); v.disablePictureInPicture = true;
+    v.setAttribute("disablepictureinpicture", ""); v.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     if (G.anhBia) v.poster = G.anhBia;
+    CS.tt(v, "aria-label", "Video giới thiệu góc Bài học cuộc sống", "Introduction video: Life Lessons corner");
+    /* Phụ đề: chữ tiếng Việt đã nằm sẵn trong khung hình (thẻ trắng), nên ở tiếng Việt không bật thêm tệp .vtt (tránh chữ chồng);
+       ở English bật sẵn phụ đề tiếng Anh. Người xem vẫn chọn được trong nút phụ đề của trình phát. Đổi theo sự kiện "ttv-ngon-ngu". */
+    const PD = G.phuDe || {};
+    [["vi", "Tiếng Việt"], ["en", "English"]].forEach(function (x) {
+      if (!PD[x[0]]) return;
+      const tr = tao("track"); tr.kind = "subtitles"; tr.srclang = x[0]; tr.label = x[1]; tr.src = PD[x[0]];
+      if (x[0] === "en" && CS.nn() === "en") tr.default = true;
+      v.appendChild(tr);
+    });
+    function chonPhuDe() { const m = CS.nn(); for (let i = 0; i < v.textTracks.length; i++) v.textTracks[i].mode = m === "en" && v.textTracks[i].language === "en" ? "showing" : "disabled"; }
+    v.addEventListener("loadedmetadata", chonPhuDe); CS.khiDoi(chonPhuDe); document.addEventListener("ttv-ngon-ngu", function () { setTimeout(chonPhuDe, 0); });
     noi.appendChild(v); sec.hidden = false;
   } else if (G.hienKhungCho !== false) {
     const d = tao("div", "vd-cho"); const bt = tao("span", "bt"); bt.setAttribute("data-ttv-bt", "phat"); d.appendChild(bt);
