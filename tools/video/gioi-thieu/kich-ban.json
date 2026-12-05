@@ -1,7 +1,7 @@
 {
-  "_ghi_chu": "Kịch bản video giới thiệu góc Bài học cuộc sống (Đợt 6, CVCEC 04-12-2026). ai = trau (Trâu Con, giọng Elio: tệp giong/<so>.wav hoặc .mp3) | coha (cô Hà đọc thơ: cắt từ tệp -tho.mp3 của bài, theo mốc trong data/). doc = câu đưa cho giọng đọc khi khác chữ phụ đề. coSan = tệp đã có (cắt từ video bài giảng), không cần đọc lại. moc = từ khoá để hiện hình đúng lúc nói tới.",
+  "_ghi_chu": "Kịch bản video giới thiệu góc Bài học cuộc sống (Đợt 6, CVCEC 04-12-2026). ai = trau (Trâu Con, giọng AI Kore do robot giong-ai tạo – CVCEC 05-12-2026: tệp giong/<so>.mp3) | coha (cô Hà đọc thơ: cắt từ tệp -tho.mp3 của bài, theo mốc trong data/). doc = câu đưa cho giọng đọc khi khác chữ phụ đề. moc = từ khoá để hiện hình đúng lúc nói tới.",
   "cau": [
-    { "so": "01", "ai": "trau", "canh": "mo", "tt": "wave", "coSan": "video/lensau/kho01.mp4 (4,55–7,89 giây)",
+    { "so": "01", "ai": "trau", "canh": "mo", "tt": "wave",
       "vi": "Xin chào các bạn! Mình là Trâu Con.", "en": "Hello, everyone! I am Trâu Con." },
     { "so": "02", "ai": "trau", "canh": "mo", "tt": "wave",
       "vi": "Chào mừng các bạn đến với góc Bài học cuộc sống.", "en": "Welcome to the Life Lessons corner." },
@@ -19,7 +19,7 @@
     { "so": "07", "ai": "trau", "canh": "gia-tri", "tt": "thumbs-up", "moc": ["lễ phép", "hiếu thảo", "chăm học", "yêu tiếng Việt"],
       "vi": "Hai bài thơ dạy các bạn lễ phép, hiếu thảo, chăm học và yêu tiếng Việt.",
       "en": "The two poems teach us to be polite, to love and respect our parents, to study hard and to love Vietnamese." },
-    { "so": "08", "ai": "trau", "canh": "doc", "tt": "listening", "coSan": "video/lensau/kho01.mp4 (19,31–21,51 giây)",
+    { "so": "08", "ai": "trau", "canh": "doc", "tt": "listening",
       "vi": "Các bạn cùng nghe cô Hà đọc thơ nhé!", "en": "Let’s listen to cô Hà reading the poem!" },
     { "ai": "coha", "canh": "doc", "tt": "listening", "bai": "lensau", "soBai": 1, "dong": [0, 4],
       "nhan": "Lên Sáu · Bài 1", "nhanEn": "Lên Sáu · Lesson 1",
@@ -40,7 +40,7 @@
       "vi": "Làm xong mỗi hoạt động, các bạn được một ngôi sao.", "en": "You earn a star for each activity you finish." },
     { "so": "13", "ai": "trau", "canh": "ket", "tt": "wave",
       "vi": "Các bạn chọn một bài, rồi cùng học với mình nhé!", "en": "Choose a lesson, and let’s learn together!" },
-    { "so": "14", "ai": "trau", "canh": "ket", "tt": "wave", "coSan": "video/lensau/kho01.mp4 (119,73–120,77 giây)",
+    { "so": "14", "ai": "trau", "canh": "ket", "tt": "wave",
       "vi": "Hẹn gặp lại các bạn!", "en": "See you again!" }
   ]
 }

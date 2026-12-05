@@ -27,4 +27,4 @@ Chúng chạy trong máy làm việc của Claude (đường dẫn gốc `/home/
 - Một lệnh dựng lại: `node tools/video/gioi-thieu/dung-video.js` (cần Playwright, ffmpeg; biến `MAU_CHUNG` trỏ tới kho mau-chung có `v1/phong/`). Ra `video/gioi-thieu.mp4`, `.jpg`, `.vi.vtt`, `.en.vtt`; trang chủ đọc ở `data/gioi-thieu.js`.
 - Cảnh vẽ 2D: `tools/video/gioi-thieu/canh.html` (tranh lớp học làng quê `js/tranh-lop-hoc.js`, cảnh trong lớp có câu đối "Tiên học lễ – Hậu học văn", cánh đồng; tranh ghép `js/hinh-ghep.js`; Trâu Con là ảnh chính thức).
 - Nhạc tự soạn bằng mã trong `dung-video.js` (ngũ cung, đàn tranh – sáo – mõ giả lập).
-- Giọng Trâu Con: `tools/video/gioi-thieu/giong/<số>.wav`. Câu 01, 08, 14 cắt từ video bài giảng Lên Sáu bài 1 (giọng Elio); các câu khác chờ đọc – danh sách ở `giong-ai/can-doc.tsv`, cách làm ở `giong-ai/README.md`.
+- Giọng Trâu Con (CVCEC 05-12-2026: giọng AI Kore, không dùng Elio): `tools/video/gioi-thieu/giong/<số>.mp3`, 14 câu do robot giọng AI tạo theo `giong-ai/can-doc.tsv`; đủ giọng thì workflow tự dựng lại video. Cách làm ở `giong-ai/README.md`.
