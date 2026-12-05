@@ -1,0 +1,12 @@
+# Cài đặt cho robot giọng đọc AI. Sửa và lưu tệp này thì robot chạy ngay một lần.
+# Mỗi dòng TÊN=giá trị. Dòng bắt đầu bằng # là ghi chú.
+# CVCEC 05-12-2026: giọng Trâu Con của video giới thiệu góc là giọng AI Kore (không dùng Elio).
+TEN_GOC=Bài học cuộc sống
+GIONG=Kore
+GIONG_VUNG=bac
+LO=20
+LO_CHU=700
+# Trần lượt gọi mỗi ngày của góc này (05-12-2026). Mã API dùng chung khoảng 100 lượt/ngày cho mọi góc
+# (Khám phá 30, Luyện nói 25, Tiếng Việt cơ bản 25, Truyện cổ tích 15, Ngữ pháp 10); góc này chỉ có 14 câu
+# (2 lô, khoảng 2–4 lượt gọi) nên đặt trần nhỏ để không lấy lượt của góc khác. Đọc xong thì robot không gọi nữa.
+TOI_DA_LUOT=5

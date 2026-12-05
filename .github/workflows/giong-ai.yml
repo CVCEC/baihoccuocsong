@@ -1,0 +1,87 @@
+name: Giọng đọc AI
+
+# Robot giọng đọc AI cho góc Bài học cuộc sống (tools/giong_ai.py, Google Gemini, giọng Kore miền Bắc – chép từ kho nguphap).
+# CVCEC 05-12-2026: giọng Trâu Con của video giới thiệu góc (video/gioi-thieu.mp4) là giọng Kore.
+# Danh sách câu: giong-ai/can-doc.tsv (do tools/video/gioi-thieu/dung-video.js ghi) · kết quả: giong-ai/trang-thai.md
+# · câu cần nghe kỹ: giong-ai/kiem-tra.tsv · tệp giọng: tools/video/gioi-thieu/giong/<số>.mp3
+# Khi đã đủ giọng mọi câu mà video chưa dựng với bộ giọng đó, bước cuối dựng lại video giới thiệu và lưu lên main.
+# Chạy khi giong-ai/chay.txt (hoặc can-doc.tsv, kịch bản video) thay đổi, khi bấm tay (Actions → Giọng đọc AI → Run workflow),
+# và mỗi ngày lúc 09:41 UTC để làm tiếp phần còn lại.
+# Cần secret GEMINI_API_KEY (secret của tổ chức CVCEC hoặc của kho: Settings → Secrets and variables → Actions).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['giong-ai/chay.txt', 'giong-ai/bo.txt', 'giong-ai/can-doc.tsv', 'tools/video/gioi-thieu/kich-ban.json']
+  schedule:
+    - cron: '41 9 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: giong-ai-baihoccuocsong
+  cancel-in-progress: false
+
+jobs:
+  doc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v5
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-medium
+      - run: pip install faster-whisper==1.1.1 requests
+      - name: Cài ffmpeg (cắt và nén tiếng)
+        timeout-minutes: 25
+        env:
+          DEBIAN_FRONTEND: noninteractive
+          NEEDRESTART_MODE: a
+        run: |
+          which ffmpeg && which ffprobe && exit 0
+          # Máy GitHub chạy man-db sau mỗi lần cài, làm apt rất chậm: tắt đi
+          sudo rm -f /var/lib/man-db/auto-update
+          # Thử cài ngay (không cập nhật danh sách gói), được thì xong
+          timeout 180 sudo -E apt-get install -y -qq --no-install-recommends -o Dpkg::Options::=--force-confnew ffmpeg && exit 0
+          for i in 1 2 3; do
+            timeout 180 sudo -E apt-get update -qq -o Acquire::Retries=3 -o Acquire::http::Timeout=30 && timeout 240 sudo -E apt-get install -y -qq --no-install-recommends -o Dpkg::Options::=--force-confnew ffmpeg && exit 0
+            echo "apt chưa được, thử lại ($i)"; sleep 20
+          done
+          exit 1
+      - name: Cài đặt cho lần chạy (giong-ai/chay.txt)
+        run: grep -E '^[A-Z_]+=' giong-ai/chay.txt >> "$GITHUB_ENV" || true
+      - name: Đọc các câu còn thiếu tiếng
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python tools/giong_ai.py
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Đủ giọng chưa? (video giới thiệu cần dựng lại không)
+        id: video
+        run: |
+          git pull -q --rebase || true
+          if node tools/video/gioi-thieu/dung-video.js --can-dung; then echo "dung=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Dựng lại video giới thiệu có giọng Trâu Con
+        if: steps.video.outputs.dung == '1'
+        timeout-minutes: 60
+        run: |
+          git clone -q --depth 1 https://github.com/CVCEC/mau-chung.git "$RUNNER_TEMP/mau-chung"
+          npm i -s --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
+          [ -x /usr/bin/google-chrome ] || "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          MAU_CHUNG="$RUNNER_TEMP/mau-chung" PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright" node tools/video/gioi-thieu/dung-video.js
+          git add video/gioi-thieu.mp4 video/gioi-thieu.jpg video/gioi-thieu.vi.vtt video/gioi-thieu.en.vtt tools/video/gioi-thieu/dau-giong.txt giong-ai/can-doc.tsv
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Video giới thiệu: dựng lại với giọng Trâu Con (Kore)"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((5 * i)); done
+          exit 1

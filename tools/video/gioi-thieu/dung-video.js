@@ -3,14 +3,16 @@
 
      node tools/video/gioi-thieu/dung-video.js            # dựng lại video/gioi-thieu.mp4 (+ .jpg, .vi.vtt, .en.vtt)
      node tools/video/gioi-thieu/dung-video.js --kich-ban # in lời dẫn và mốc thời gian
-     node tools/video/gioi-thieu/dung-video.js --tts      # in các câu Trâu Con còn thiếu giọng (dán vào AI Studio, giọng Elio)
+     node tools/video/gioi-thieu/dung-video.js --tts      # ghi lại giong-ai/can-doc.tsv và in các câu Trâu Con còn thiếu giọng
+     node tools/video/gioi-thieu/dung-video.js --can-dung # mã thoát 0 khi đã đủ giọng mà video chưa dựng với bộ giọng này (robot dùng)
      node tools/video/gioi-thieu/dung-video.js --anh-bia  # chỉ chụp lại ảnh bìa
      node tools/video/gioi-thieu/dung-video.js --phu-de   # chỉ ghi lại hai tệp phụ đề .vtt
      node tools/video/gioi-thieu/dung-video.js --chia lan.wav   # cắt một lượt đọc (đúng thứ tự --tts) thành giong/<so>.wav
      node tools/video/gioi-thieu/dung-video.js --khung 3 20 45 --ra /tmp/anh   # chụp thử vài khung hình (giây)
 
-   Giọng Trâu Con: tools/video/gioi-thieu/giong/<so>.wav (hoặc .mp3), mỗi câu một tệp, số theo kich-ban.json.
-   Ba câu đã có (cắt từ video bài giảng Lên Sáu bài 1, giọng Elio). Câu mới: giong-ai/can-doc.tsv.
+   Giọng Trâu Con (CVCEC 05-12-2026: giọng AI Kore, không dùng Elio): tools/video/gioi-thieu/giong/<so>.mp3, mỗi câu một tệp,
+   số theo kich-ban.json. Robot giọng AI (.github/workflows/giong-ai.yml → tools/giong_ai.py) đọc giong-ai/can-doc.tsv và ghi
+   tệp vào đây; khi đủ giọng, cùng workflow đó chạy lệnh này để dựng lại video. Có thể đặt tay tệp .mp3/.wav đúng tên.
    Chỉ khi ĐỦ tệp cho mọi câu Trâu Con thì video mới chèn giọng Trâu Con (tránh video nửa có giọng nửa không);
    chưa đủ thì video có nhạc, lời cô Hà đọc thơ và phụ đề. Thêm --giong-thieu để chèn cả khi còn thiếu (xem thử).
    Giọng cô Hà: cắt từ audio/<bài thơ>/…-tho.mp3 theo mốc trong data/.
@@ -33,7 +35,7 @@ const sau = (k) => { const i = arg.indexOf(k); return i >= 0 ? arg[i + 1] : null
 const nfc = (s) => String(s).normalize("NFC");
 const amTiet = (s) => (nfc(s).match(/[^\s,.!?:;–\-“”"()]+/g) || []).length;
 const thoiLuong = (f) => parseFloat(cp.execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString());
-function tepGiong(so) { for (const d of [".wav", ".mp3"]) { const f = path.join(THU, "giong", so + d); if (fs.existsSync(f)) return f; } return null; }
+function tepGiong(so) { for (const d of [".mp3", ".wav"]) { const f = path.join(THU, "giong", so + d); if (fs.existsSync(f)) return f; } return null; }
 function docData(bai, so) {
   const f = path.join(GOC, "data", bai, (bai === "lensau" ? "kho" : "bai") + String(so).padStart(2, "0") + ".js");
   const s = fs.readFileSync(f, "utf8"); return JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1));
@@ -44,7 +46,7 @@ function lapKichBan() {
   const KB0 = JSON.parse(fs.readFileSync(path.join(THU, "kich-ban.json"), "utf8"));
   const trau = KB0.cau.filter((c) => c.ai === "trau");
   const thieu = trau.filter((c) => !tepGiong(c.so));
-  const coGiong = thieu.length === 0 || co("--giong-thieu");
+  const du = thieu.length === 0, coGiong = du || co("--giong-thieu");
   const cues = []; let t = 1.6, canhTruoc = null;
   for (const c of KB0.cau) {
     if (canhTruoc && c.canh !== canhTruoc) t += 0.7;
@@ -81,7 +83,7 @@ function lapKichBan() {
   canh[0].bd = 0;
   const theCuoi = +(t + 0.3).toFixed(2), tong = +(theCuoi + 5.5).toFixed(2);
   canh[canh.length - 1].kt = tong + 1;
-  return { cues, canh, theCuoi, tong, coGiong, thieu };
+  return { cues, canh, theCuoi, tong, coGiong, du, thieu };
 }
 
 function mauVaBieuTuong() {
@@ -237,16 +239,27 @@ async function chupBia(kb, pg, anhBia) {
 }
 
 /* ---------- giọng còn thiếu ---------- */
-function capNhatCanDoc(kb0) {
+// mọi câu Trâu Con, tệp .mp3 (robot giong-ai bỏ qua câu đã có tệp, không ghi đè)
+function capNhatCanDoc() {
   const KB0 = JSON.parse(fs.readFileSync(path.join(THU, "kich-ban.json"), "utf8"));
   const dong = ["tep\tchu\tnhom\tcach"];
-  for (const c of KB0.cau) if (c.ai === "trau" && !c.coSan) dong.push(`tools/video/gioi-thieu/giong/${c.so}.wav\t${c.doc || c.vi}\tgioi-thieu\t`);
+  for (const c of KB0.cau) if (c.ai === "trau") dong.push(`tools/video/gioi-thieu/giong/${c.so}.mp3\t${c.doc || c.vi}\tgioi-thieu\t`);
   fs.mkdirSync(path.join(GOC, "giong-ai"), { recursive: true });
   fs.writeFileSync(path.join(GOC, "giong-ai", "can-doc.tsv"), dong.join("\n") + "\n");
 }
 
+/* dấu bộ giọng: video đã dựng với đúng các tệp giọng này chưa (để robot không dựng lại vô ích) */
+const TEP_DAU = path.join(THU, "dau-giong.txt");
+function dauGiong(kb) {
+  const h = require("crypto").createHash("sha1");
+  h.update(fs.readFileSync(path.join(THU, "kich-ban.json")));
+  for (const c of kb.cues) if (c.ai === "trau") h.update(c.so + ":" + (c.tep ? fs.readFileSync(c.tep).length + ":" + require("crypto").createHash("sha1").update(fs.readFileSync(c.tep)).digest("hex") : "-"));
+  return h.digest("hex");
+}
+
 function chiaLuot(tep, kb) {
   const can = kb.thieu; if (!can.length) { console.log("Đã đủ giọng."); return; }
+  fs.mkdirSync(path.join(THU, "giong"), { recursive: true });
   const out = cp.spawnSync("ffmpeg", ["-i", tep, "-af", "silencedetect=n=-40dB:d=0.45", "-f", "null", "-"], { encoding: "utf8" }).stderr;
   const lang = [...out.matchAll(/silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)/g)].map((m) => [+m[1], +m[2]]);
   const dai = thoiLuong(tep);
@@ -270,6 +283,12 @@ function chiaLuot(tep, kb) {
     for (const c of kb.cues) console.log(`${c.t.toFixed(1).padStart(6)}s  ${c.ai === "trau" ? "Trâu Con" : "Cô Hà  "}  ${c.tep ? "🔊" : c.ai === "trau" ? "··" : "🔊"}  ${c.vi}`);
     console.log("tổng", kb.tong, "giây · giọng Trâu Con:", kb.coGiong ? "có" : `chờ ${kb.thieu.length} câu`); return;
   }
+  if (co("--can-dung")) {
+    if (!kb.du) { console.log(`Chưa đủ giọng Trâu Con: còn ${kb.thieu.length} câu.`); process.exit(1); }
+    const cu = fs.existsSync(TEP_DAU) ? fs.readFileSync(TEP_DAU, "utf8").trim() : "";
+    if (cu === dauGiong(kb)) { console.log("Video đã dựng với bộ giọng này."); process.exit(1); }
+    console.log("Đủ giọng, cần dựng lại video."); return;
+  }
   if (co("--tts")) { capNhatCanDoc(); console.log(kb.thieu.map((c) => c.doc || c.vi).join("\n")); return; }
   if (co("--phu-de")) { ghiVtt(kb, "vi"); ghiVtt(kb, "en"); console.log("đã ghi video/gioi-thieu.vi.vtt, .en.vtt"); return; }
   if (co("--anh-bia")) { const { tb, pg } = await moTrang(kb); await chupBia(kb, pg, RA + ".jpg"); await tb.close(); console.log("đã ghi video/gioi-thieu.jpg"); return; }
@@ -289,4 +308,5 @@ function chiaLuot(tep, kb) {
   const mb = fs.statSync(RA + ".mp4").size / 1e6;
   console.log(`xong: video/gioi-thieu.mp4 ${mb.toFixed(1)} MB · giọng Trâu Con: ${kb.coGiong ? "có" : "CHỜ " + kb.thieu.length + " câu (giong-ai/can-doc.tsv)"}`);
   if (mb >= 25) console.log("CẢNH BÁO: tệp từ 25 MB trở lên (quy tắc 10) – tăng crf.");
+  if (kb.du) fs.writeFileSync(TEP_DAU, dauGiong(kb) + "\n");
 })();
