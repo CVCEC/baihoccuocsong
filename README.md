@@ -3,6 +3,7 @@
 Góc học "Bài học cuộc sống" của Trường Tiếng Việt Của Em (CVCEC): hai bài thơ "Lên Sáu" và "Lên Tám" của Tản Đà. Quy tắc và cấu trúc kho: xem [CLAUDE.md](CLAUDE.md); công cụ: [tools/README.md](tools/README.md).
 
 - Ghi kết quả học (từ 17-11-2026): xong một hoạt động có sao, kho.html gọi `TTV.ghiKetQua({ bai: "lensau-3", hoatDong: "hoi", soTroChoi, diem, diemToiDa, sao, thoiGianGiay })` của bộ mẫu; cổng ghi vào tài khoản. Không thêm khoá localStorage mới.
+- Micro cho đọc thơ (CVCEC – chị Trang, 07-12-2026): thẻ 1 (khổ thơ) có nút "🎤 Đọc khổ …" (Lên Tám) / "🎤 Đọc đoạn …" (Lên Sáu, 4 câu một đoạn) khi bộ mẫu báo `TTV.choMicro() === true` (cổng tính: đã đăng nhập, không cần cha mẹ đồng ý theo nơi ở, hoặc cha mẹ đã bật `dongYMicro`) và trình duyệt có nhận dạng giọng nói. Đọc xong bấm lại: tiếng đúng tô xanh, tiếng sai/thiếu tô nhẹ, phản hồi "Đúng rồi!" (từ 80%) / "Thử lại nhé". Nghe và chấm bằng `TTV.nhanDang` của bộ mẫu; trình duyệt gửi giọng tới Google/Apple để đổi thành chữ, trang không ghi âm, không lưu, không gửi đi. Không được dùng micro (ngoài cổng, học thử, cần cha mẹ đồng ý) thì chỉ có "📖 Tự đọc to". Điểm đọc không gửi `TTV.ghiKetQua` (chưa có hoạt động đọc thơ), không thêm khoá localStorage.
 
 ## Kết quả từng câu (từ 26-11-2026)
 

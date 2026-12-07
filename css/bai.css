@@ -104,6 +104,18 @@
   .bh-nua.sang { background: #FDECC4; box-shadow: inset 0 -4px 0 var(--ttv-sao); }
   .bh-nut-hang { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .bh-ghi { color: var(--ttv-chu-phu); font-size: .92rem; margin: 10px 0 0; }
+  /* Đọc thơ có micro (07-12-2026): tô xanh tiếng đúng, tô nhẹ tiếng sai/thiếu */
+  .bh-doc-tho { margin-top: 14px; padding-top: 12px; border-top: 2px dashed var(--ttv-vien); }
+  .bh-doc-tho .ttv-nut, .bh-doc-tho .ttv-nut-phu { min-height: 48px; }
+  .bh-doc-tho .dang-nghe { outline: 3px solid var(--ttv-sai); outline-offset: 2px; }
+  .bh-doc-tt { margin: 10px 0 0; font-weight: 700; min-height: 1.4em; }
+  .bh-doc-tt .nhan { display: inline-block; padding: 2px 12px; border-radius: 999px; margin-right: 6px; }
+  .bh-doc-tt .nhan.dung { color: var(--ttv-dung); background: var(--ttv-dung-nen); }
+  .bh-doc-tt .nhan.sai { color: var(--ttv-sai); background: var(--ttv-sai-nen); }
+  .bh-doc-tam { margin: 6px 0 0; color: var(--ttv-chu-phu); font-style: italic; min-height: 1.4em; }
+  .bh-tieng { border-radius: 6px; padding: 0 2px; transition: background .15s; }
+  .bh-tieng.dung { background: var(--ttv-dung-nen); color: var(--ttv-dung); }
+  .bh-tieng.sai, .bh-tieng.thieu { background: var(--ttv-sai-nen); box-shadow: inset 0 -2px 0 var(--ttv-sai); }
 
   /* Video */
   .bh-video-cho { display: flex; align-items: center; gap: 18px; background: var(--ttv-nen); border: 2px dashed var(--ttv-goc);
