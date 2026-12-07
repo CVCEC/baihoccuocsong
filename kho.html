@@ -6,7 +6,7 @@
 <title>Bài học cuộc sống</title>
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
 <link rel="stylesheet" href="css/hinh.css">
-<link rel="stylesheet" href="css/bai.css?v=2">
+<link rel="stylesheet" href="css/bai.css?v=3">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="data/noi-co-ban.js"></script>
 <script src="js/hinh.js"></script>
@@ -197,6 +197,92 @@ function veTrang(B) {
     am.addEventListener("pause", function () { dang = false; C(nut, "▶ Nghe cô Hà đọc thơ", "▶ Listen to cô Hà read"); toSang(); });
     am.addEventListener("ended", function () { datSao("tho"); });
     coSao("tho", "Nghe cô Hà đọc thơ", "Listen to cô Hà read the poem");
+    /* ---------- Đọc thơ có micro (07-12-2026, CVCEC – chị Trang: "có để micro ở phần đọc thơ nhé") ----------
+       Chỉ khi bộ mẫu báo TTV.choMicro() === true (cổng tính: đã đăng nhập, không cần cha mẹ đồng ý theo nơi ở,
+       hoặc cha mẹ đã bật dongYMicro) và trình duyệt có nhận dạng giọng nói: nút "🎤 Đọc khổ …" cho từng khổ.
+       Trình duyệt gửi giọng tới Google/Apple để đổi thành chữ; trang không ghi âm, không lưu, không gửi đi đâu.
+       Không được dùng micro (ngoài cổng, học thử, cần cha mẹ đồng ý…) thì chỉ có "📖 Tự đọc to" (không ghi âm).
+       Chưa có hoạt động "đọc thơ" trong TTV.ghiKetQua nên điểm đọc không gửi lên cổng; không thêm khoá localStorage. */
+    const docTho = tao("div", "bh-doc-tho");
+    const hangDoc = tao("div", "bh-nut-hang");
+    const ttDoc = tao("p", "bh-doc-tt"); ttDoc.setAttribute("aria-live", "polite");
+    const tamDoc = CS.vi(tao("p", "bh-doc-tam"));
+    const ghiDoc = tao("p", "bh-ghi");
+    docTho.appendChild(hangDoc); docTho.appendChild(ttDoc); docTho.appendChild(tamDoc); docTho.appendChild(ghiDoc);
+    sec.appendChild(docTho);
+    // Tách mỗi câu thơ thành từng tiếng (span) để tô màu; dấu câu giữ nguyên là chữ thường
+    const khoTieng = B.tho.map(function () { return []; });
+    let iCau = 0;
+    B.tho.forEach(function (nhom, k) {
+      nhom.forEach(function () {
+        const el = cau[iCau++].el, chu = nfc(el.textContent); el.textContent = "";
+        chu.split(/([0-9A-Za-zÀ-ỹđĐ]+)/).forEach(function (p, i) {
+          if (!p) return;
+          if (i % 2) { const t = tao("span", "bh-tieng", p); el.appendChild(t); khoTieng[k].push(t); } else el.appendChild(document.createTextNode(p));
+        });
+      });
+    });
+    const mic = function () { try { return !!(window.TTV && TTV.choMicro && TTV.choMicro() === true && TTV.nhanDang && TTV.nhanDang.hoTro()); } catch (e) { return false; } };
+    let dangDoc = -1, nutDoc = [];
+    // Lên Tám: mỗi nhóm là một khổ; Lên Sáu: mỗi nhóm là 4 câu (một bài có 3 nhóm) → gọi là "đoạn"
+    const laKho = B.tho.length === KT[1] - KT[0] + 1;
+    const tenNut = function (k) { return laKho ? ["🎤 Đọc khổ " + (KT[0] + k), "🎤 Read verse " + (KT[0] + k)] : ["🎤 Đọc đoạn " + (k + 1), "🎤 Read part " + (k + 1)]; };
+    function xoaMau(k) { khoTieng[k].forEach(function (t) { t.classList.remove("dung", "sai", "thieu"); }); }
+    function xoaTT() { delete ttDoc._cs; ttDoc.textContent = ""; }   // bỏ chữ song ngữ cũ để đổi ngôn ngữ không hiện lại
+    function nhanTT(dung, chu, chuEn) {
+      xoaTT();
+      ttDoc.appendChild(C(tao("span", "nhan " + (dung ? "dung" : "sai")), dung ? "Đúng rồi!" : "Thử lại nhé", dung ? "Correct!" : "Try again"));
+      if (chu) ttDoc.appendChild(C(tao("span"), chu, chuEn));
+    }
+    const LOI = {
+      "not-allowed": ["Máy chưa cho dùng micro. Các bạn nhờ bố mẹ bật quyền micro cho trang này rồi bấm lại nhé.", "The microphone isn't allowed yet. Ask a parent to allow the microphone for this page, then try again."],
+      "no-speech": ["Mình chưa nghe thấy gì. Các bạn đọc to hơn, gần micro hơn nhé.", "I didn't hear anything. Please read louder and closer to the microphone."],
+      "audio-capture": ["Mình không tìm thấy micro. Các bạn kiểm tra micro rồi thử lại nhé.", "I can't find a microphone. Check it and try again."],
+      "network": ["Mạng chập chờn nên máy chưa nghe được. Các bạn thử lại nhé.", "The connection is weak, so I couldn't listen. Please try again."],
+      "chung": ["Máy chưa nghe được. Các bạn thử lại nhé.", "I couldn't listen this time. Please try again."]
+    };
+    function docKho(k) {
+      if (dangDoc === k) { TTV.nhanDang.dung(); return; }      // bấm lần nữa: đọc xong
+      if (dangDoc >= 0) return;
+      if (dang) am.pause();
+      dangDoc = k; xoaMau(k); tamDoc.textContent = "";
+      const nut = nutDoc[k]; nut.classList.add("dang-nghe"); C(nut, "⏹ Mình đọc xong", "⏹ I'm done");
+      C(ttDoc, "● Mình đang nghe… Các bạn đọc " + (laKho ? "khổ thơ" : "đoạn thơ") + " nhé.", "● Listening… Read the " + (laKho ? "verse." : "part."));
+      const mau = B.tho[k].map(function (x) { return x[0]; }).join(" ");
+      TTV.nhanDang.nghe({ soTieng: khoTieng[k].length, lienTuc: true, moiLuc: function (c) { tamDoc.textContent = c; } }).then(function (kq) {
+        const ch = TTV.nhanDang.cham(mau, kq.cacCach);
+        if (ch.tieng.length === khoTieng[k].length) ch.tieng.forEach(function (t, i) { khoTieng[k][i].classList.add(t.kq); });
+        const dat = ch.diem >= 80;
+        nhanTT(dat, " Đọc đúng " + ch.dung + "/" + ch.tong + " tiếng." + (dat ? "" : " Các bạn đọc lại các chữ tô cam nhé."),
+          " " + ch.dung + "/" + ch.tong + " words right." + (dat ? "" : " Read the orange words again."));
+      }, function (e) {
+        if (e && e.ma === "aborted") { xoaTT(); return; }
+        if (e && (e.ma === "khong-cho" || e.ma === "khong-ho-tro")) { veDoc(); return; }
+        const l = LOI[(e && e.ma) || "chung"] || LOI.chung; nhanTT(false, " " + l[0], " " + l[1]);
+      }).then(function () {
+        dangDoc = -1; nut.classList.remove("dang-nghe"); C(nut, tenNut(k)[0], tenNut(k)[1]);
+      });
+    }
+    function veDoc() {
+      hangDoc.textContent = ""; xoaTT(); tamDoc.textContent = ""; nutDoc = [];
+      B.tho.forEach(function (_, k) { xoaMau(k); });
+      if (mic()) {
+        B.tho.forEach(function (_, k) {
+          const b = C(tao("button", k ? "ttv-nut-phu" : "ttv-nut"), tenNut(k)[0], tenNut(k)[1]); b.type = "button";
+          b.addEventListener("click", function () { docKho(k); });
+          nutDoc.push(b); hangDoc.appendChild(b);
+        });
+        C(ghiDoc, "Bấm 🎤 rồi đọc cả " + (laKho ? "khổ" : "đoạn") + " thơ, đọc xong bấm lại. Tiếng đúng tô xanh. Trình duyệt gửi giọng tới Google hoặc Apple để đổi thành chữ; CVCEC không nhận, không lưu âm thanh.",
+          "Tap 🎤 and read the whole " + (laKho ? "verse" : "part") + ", then tap again. Correct words turn green. Your browser sends your voice to Google or Apple to turn it into text; CVCEC does not receive or keep any audio.");
+      } else {
+        const b = C(tao("button", "ttv-nut-phu"), "📖 Tự đọc to", "📖 Read it aloud myself"); b.type = "button";
+        b.addEventListener("click", function () { C(ttDoc, "Các bạn đọc to cả bài thơ, nhìn chữ trên thẻ nhé. Không có gì được ghi âm.", "Read the whole poem aloud, following the words on the card. Nothing is recorded."); });
+        hangDoc.appendChild(b);
+        C(ghiDoc, "Tự đọc to, không cần micro.", "Read aloud by yourself, no microphone needed.");
+      }
+    }
+    veDoc();
+    document.addEventListener("ttv-micro", function () { if (dangDoc < 0) veDoc(); });
   })();
 
   /* ---------- 2. Video ---------- */
