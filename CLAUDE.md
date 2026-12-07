@@ -56,6 +56,7 @@
 5. Tiếng Việt: chuẩn hoá NFC khi so sánh chữ; đọc chữ cái theo âm (a, bờ, cờ, dờ…, q đọc "quờ"); không ghi cách đọc dưới chữ. Tên nước ngoài đánh vần bằng tên chữ cái quốc tế (T, O, M), IPA chỉ ở phần giải thích (CVCEC 03-12-2026).
    - Chính tả: bỏ dấu kiểu mới (hoà, khoẻ, thuỷ, tuỳ). Giữ nguyên văn bản trích (thơ, ca dao, tục ngữ, lời dân ca, truyện có bản gốc), tên tổ chức, tin đã đăng, và câu gắn tệp giọng nếu đổi chữ làm mất tệp. Người học gõ kiểu cũ vẫn được tính đúng.
    - Nội dung về Hoàng Sa, Trường Sa giữ nguyên, không sửa.
+   - Không dùng hình, chữ hay biểu tượng lá cờ (CVCEC 07-12-2026, để dùng rộng ở các school board Canada); bản đồ Việt Nam luôn có Hoàng Sa, Trường Sa.
 6. Trâu Con xưng "mình", gọi học sinh "các bạn"; hiền, ấm, chậm.
 7. Âm thanh: ưu tiên tệp giọng chuẩn của trường. Từ 17-11-2026, khi chưa có tệp thì TẠM dùng giọng máy của thiết bị, nhưng chỉ qua bộ mẫu: `TTV.phat({tep, chu})` (có tệp thì phát tệp, không có thì đọc `chu`) hoặc `TTV.giong.doc(chu)`. Không gọi speechSynthesis trực tiếp trong trang. Tên chữ cái đưa cho giọng máy theo âm (`TTV.giong.tenChuCai("b")` → "bờ"). Câu cần thu âm ghi vào kịch bản thu âm (am-thanh/ của kho mau-chung).
 8. Không đưa tên, logo Khai Minh Đức lên game và slide.
