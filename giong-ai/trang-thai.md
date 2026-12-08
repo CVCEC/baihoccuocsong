@@ -1,6 +1,6 @@
 # Giọng đọc AI – trạng thái (Bài học cuộc sống)
 
-- Lần chạy gần nhất: 2026-12-07 09:44 UTC
+- Lần chạy gần nhất: 2026-12-08 09:44 UTC
 - Mô hình: (chưa gọi được) · giọng Kore · miền Bắc
 - Đã có tiếng: **0 / 14** câu (lần này thêm 0, dùng 5 lượt gọi)
 - Câu Whisper nghe hơi khác chữ (cần nghe kỹ, xem kiem-tra.tsv): 0
