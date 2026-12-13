@@ -10,9 +10,9 @@
      node tools/video/gioi-thieu/dung-video.js --chia lan.wav   # cắt một lượt đọc (đúng thứ tự --tts) thành giong/<so>.wav
      node tools/video/gioi-thieu/dung-video.js --khung 3 20 45 --ra /tmp/anh   # chụp thử vài khung hình (giây)
 
-   Giọng Trâu Con (CVCEC 05-12-2026: giọng AI Kore, không dùng Elio): tools/video/gioi-thieu/giong/<so>.mp3, mỗi câu một tệp,
-   số theo kich-ban.json. Robot giọng AI (.github/workflows/giong-ai.yml → tools/giong_ai.py) đọc giong-ai/can-doc.tsv và ghi
-   tệp vào đây; khi đủ giọng, cùng workflow đó chạy lệnh này để dựng lại video. Có thể đặt tay tệp .mp3/.wav đúng tên.
+   Giọng Trâu Con (CVCEC 13-12-2026: giọng VieNeu-TTS Hải Đăng, thay giọng AI Kore): tools/video/gioi-thieu/giong/<so>.mp3, mỗi câu một tệp,
+   số theo kich-ban.json. Robot giọng VieNeu (.github/workflows/giong-ai.yml → tools/giong_vieneu.py) đọc giong-ai/can-doc.tsv và ghi
+   tệp vào đây; khi đủ giọng, cùng workflow đó (chỉ trên main) chạy lệnh này để dựng lại video. Có thể đặt tay tệp .mp3/.wav đúng tên.
    Chỉ khi ĐỦ tệp cho mọi câu Trâu Con thì video mới chèn giọng Trâu Con (tránh video nửa có giọng nửa không);
    chưa đủ thì video có nhạc, lời cô Hà đọc thơ và phụ đề. Thêm --giong-thieu để chèn cả khi còn thiếu (xem thử).
    Giọng cô Hà: cắt từ audio/<bài thơ>/…-tho.mp3 theo mốc trong data/.
