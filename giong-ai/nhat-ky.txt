@@ -1,20 +1,2 @@
-Bài học cuộc sống: 14 câu · cần tạo 14 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
-Nạp VieNeu 3.8.7: 13.0 giây; backend=onnx
-  pnnbao-ump/VieNeu-TTS-v3-Turbo: bản đang có trên Hugging Face b5daee790bf7f94da74232259b4d8388dd2b80a7 · ghim b5daee790bf7f94da74232259b4d8388dd2b80a7
-  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano: bản đang có trên Hugging Face 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68 · ghim 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68
-  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX: bản đang có trên Hugging Face ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae · ghim ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae
-1/14 Hải Đăng 1.73s -18dB | Xin chào các bạn! Mình là Trâu Con.
-2/14 Hải Đăng 2.22s -19dB | Chào mừng các bạn đến với góc Bài học cuộc sống.
-3/14 Hải Đăng 3.60s -19dB | Ở đây, các bạn học hai bài thơ Lên Sáu và Lên Tám của nhà thơ Tản Đà.
-4/14 Hải Đăng 2.98s -19dB | Lên Sáu có mười tám bài, Lên Tám hiện có ba mươi hai bài.
-5/14 Hải Đăng 2.34s -18dB | Người xưa dạy: “Tiên học lễ, hậu học văn”.
-6/14 Hải Đăng 2.64s -21dB | Nghĩa là: học lễ phép trước, rồi học chữ sau.
-7/14 Hải Đăng 3.70s -19dB | Hai bài thơ dạy các bạn lễ phép, hiếu thảo, chăm học và yêu tiếng Việt.
-8/14 Hải Đăng 1.76s -18dB | Các bạn cùng nghe cô Hà đọc thơ nhé!
-9/14 Hải Đăng 3.01s -18dB | Học thơ, các bạn biết thêm từ mới và đọc to theo nhịp thơ.
-10/14 Hải Đăng 2.88s -20dB | Các bạn hiểu thêm văn hoá Việt và biết cư xử thật đẹp.
-11/14 Hải Đăng 4.85s -19dB | Mỗi bài có cô Hà đọc thơ, video bài giảng, từ khó, lời giảng, câu hỏi, viết và việc tốt.
-12/14 Hải Đăng 2.22s -20dB | Làm xong mỗi hoạt động, các bạn được một ngôi sao.
-13/14 Hải Đăng 2.43s -20dB | Các bạn chọn một bài, rồi cùng học với mình nhé!
-14/14 Hải Đăng 1.12s -19dB | Hẹn gặp lại các bạn!
-Lần này: Hải Đăng 14, Ngọc Huyền 0.
+Bài học cuộc sống: 14 câu · cần tạo 0 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
+Không còn câu nào cần tạo.
