@@ -72,13 +72,26 @@
   .vd video { display: block; width: 100%; border-radius: 16px; background: var(--ttv-chu); }
   .vd-cho { display: flex; align-items: center; gap: 12px; border: 2px dashed var(--ttv-vien); border-radius: 16px; padding: 10px 14px; color: var(--ttv-chu-phu); font-weight: 700; }
   .vd-cho .bt { display: inline-flex; width: 44px; height: 44px; border-radius: 50%; background: var(--ttv-goc-nhat); align-items: center; justify-content: center; color: var(--ttv-goc-dam); flex: 0 0 auto; }
+  /* ---------- Banner ảnh Trâu Con (CVCEC duyệt 14-12-2026) ----------
+     Bộ mẫu chèn img.ttv-banner-anh vào header có data-ttv-banner (lớp ttv-co-banner). Ảnh ở trên, tên góc
+     trên thẻ trắng đè nhẹ mép dưới ảnh; tranh lớp học SVG và ảnh Trâu Con nhỏ ẩn đi (vẫn hiện nếu ảnh lỗi).
+     Chỉ trang chủ có data-ttv-banner; trang bài (kho.html) giữ banner cũ. */
+  .bn.ttv-co-banner { display: flex; flex-direction: column; padding: 0 0 8px; background: var(--ttv-nen); }
+  .bn.ttv-co-banner > .ttv-banner-anh { order: 0; }
+  .bn.ttv-co-banner > .bn-tranh-nen { display: none !important; }
+  .bn.ttv-co-banner > .bn-chu { order: 1; box-sizing: border-box; width: auto; min-width: min(420px, calc(100% - 32px)); max-width: min(760px, calc(100% - 32px));
+    margin: -40px auto 0; padding: 18px 28px 20px; background: var(--ttv-the); border-radius: var(--ttv-bo-goc); box-shadow: 0 6px 18px rgba(0, 48, 96, .12); }
+  @media (max-width: 640px) {
+    .bn.ttv-co-banner > .bn-chu { margin-top: -20px; padding: 12px 16px 14px; border-radius: 18px; }
+  }
 </style>
 </head>
 <body class="ttv-trang">
 
-<!-- Banner vẽ 2D (CVCEC 04-12-2026): lớp học làng quê, sách thơ, nghiên mực, bút lông. Thay banner "Khu tập thể" cũ.
+<!-- Banner ảnh Trâu Con (CVCEC duyệt 14-12-2026): bộ mẫu chèn ảnh "cuoc-song" (data-ttv-banner); tranh SVG dưới đây là dự phòng khi ảnh lỗi.
+     Banner vẽ 2D (CVCEC 04-12-2026): lớp học làng quê, sách thơ, nghiên mực, bút lông. Thay banner "Khu tập thể" cũ.
      Tranh SVG tự vẽ, màu theo biến --ttv-*; Trâu Con là ảnh chính thức của góc (TTV_DANH_SACH, trau-wave.png). -->
-<header class="bn" >
+<header class="bn" data-ttv-banner="cuoc-song">
   <div class="bn-chu">
     <span class="bh-nhan" data-en="Advanced · Old poems, lessons for today">Nâng cao · Lời thơ xưa – bài học nay</span>
     <h1 class="ttv-tieu-de" data-en="Life Lessons">Bài học cuộc sống</h1>
