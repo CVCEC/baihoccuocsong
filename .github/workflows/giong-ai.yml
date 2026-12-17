@@ -35,7 +35,7 @@ jobs:
       - name: Cài VieNeu-TTS (phiên bản cố định)
         run: |
           pip install --upgrade pip -q
-          pip install -q vieneu==3.8.7 imageio-ffmpeg
+          pip install -q vieneu==3.8.7 "tokenizers<1" imageio-ffmpeg
           pip show vieneu | head -3
       - name: Cài ffmpeg (cắt, nén, đo tiếng)
         timeout-minutes: 25
