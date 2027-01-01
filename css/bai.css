@@ -153,6 +153,22 @@
   .bh-giang div { flex: 1; min-width: 0; }
 
   /* Lời giảng */
+  /* Sân khấu lời cô giảng (01-01-2027): Trâu Con nhún nhẹ, câu đang nói hiện to, chữ sáng dần */
+  .bh-san { display: flex; align-items: center; gap: 14px; margin: 14px 0 6px; padding: 14px 16px; min-height: 118px;
+    background: var(--ttv-the); border: 3px solid var(--ttv-goc-nhat, var(--ttv-vien)); border-radius: 22px; }
+  .bh-san.dang { border-color: var(--ttv-goc, var(--ttv-vien)); }
+  .bh-san-trau { width: 72px; height: auto; flex: 0 0 auto; transform-origin: 50% 100%; }
+  .bh-san.dang .bh-san-trau { animation: bh-nhun 1.2s ease-in-out infinite; }
+  .bh-san-cau { flex: 1; min-width: 0; margin: 0; font-family: var(--ttv-phong-tap-doc, var(--ttv-phong)); font-size: clamp(1.2rem, 3vw, 1.55rem); line-height: 1.5; color: var(--ttv-chu-phu); }
+  .bh-san-goi { font-family: var(--ttv-phong); font-size: 1rem; }
+  .bh-san-dong { display: inline; }
+  .bh-san-dong.vao { animation: bh-hien .45s ease-out; }
+  .bh-san-tu { transition: color .25s; }
+  .bh-san-tu.da { color: var(--ttv-goc-dam, var(--ttv-chu)); font-weight: 700; }
+  @keyframes bh-nhun { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes bh-hien { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 700px) { .bh-san { flex-direction: row; text-align: left; } .bh-san-trau { width: 56px; } }
+  @media (prefers-reduced-motion: reduce) { .bh-san.dang .bh-san-trau, .bh-san-dong.vao { animation: none; } .bh-san-tu { transition: none; } }
   .bh-loi-dau { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 16px 0 8px; }
   .bh-loi-dau h3 { margin: 0; font-family: var(--ttv-phong-tieu-de); font-size: 1.15rem; }
   .bh-loi { max-height: 460px; overflow-y: auto; border: 2px solid var(--ttv-vien); border-radius: 18px; padding: 6px; background: var(--ttv-nen); }
