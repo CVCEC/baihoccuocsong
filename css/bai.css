@@ -163,8 +163,7 @@
   /* Câu cô đang nói sáng lên; khi đang nghe, đoạn khác mờ đi để giữ tập trung (01-01-2027) */
   .bh-doan .cau { border-radius: 6px; transition: background .2s, color .2s; }
   .bh-doan .cau.noi, .bh-doan .tho.noi { background: var(--ttv-goc-nhat, var(--ttv-nen)); color: var(--ttv-goc-dam, var(--ttv-chu)); box-shadow: 0 0 0 3px var(--ttv-goc-nhat, var(--ttv-nen)); font-weight: 700; }
-  .bh-loi.dang-nghe .bh-doan:not(.dang) { opacity: .45; transition: opacity .3s; }
-  .bh-loi.dang-nghe .bh-doan:not(.dang) .en { display: none; }
+  .bh-loi.dang-nghe .bh-doan:not(.dang) { opacity: .58; transition: opacity .3s; }
   @media (prefers-reduced-motion: reduce) { .bh-doan .cau { transition: none; } }
   .bh-doan .tho { display: block; font-weight: 700; color: var(--ttv-goc-dam); padding-left: 18px; }
   .bh-doan .en { display: none; font: .98rem/1.5 var(--ttv-phong); color: var(--ttv-chu-phu); margin-top: 4px; }
