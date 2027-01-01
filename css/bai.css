@@ -94,6 +94,7 @@
     padding: 16px 18px; background: var(--ttv-goc-nhat); border-radius: 18px;
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 18px; }
   .bh-tho .nhom p { margin: 0; }
+  .bh-chu-thich { margin: -4px 0 14px; padding: 10px 12px; background: var(--ttv-goc-nhat, var(--ttv-nen)); border-left: 4px solid var(--ttv-goc, var(--ttv-vien)); border-radius: 12px; font-size: 0.98rem; line-height: 1.5; color: var(--ttv-chu); }
   @media (max-width: 700px) { .bh-tho { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 420px) { .bh-tho { grid-template-columns: 1fr; gap: 10px; } }
   /* Lên Tám: 2 khổ, câu 5 chữ */

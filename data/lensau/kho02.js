@@ -366,6 +366,9 @@ window.BAI_HOC = {
  ],
  "baiHocEn": "People are the most precious in the world. Little ones need to be taught. We learn to become good people, and we get better as we grow.",
  "viecTot": "Hôm nay, em hỏi bố mẹ một điều em chưa biết, lắng nghe thật kỹ rồi nói lời cảm ơn.",
+ "chuThich": [
+  {"tu": "ngu si", "vi": "“Ngu si” là từ của người xưa, nghĩa là chưa hiểu biết, chưa được học, như em bé mới bước vào lớp vỡ lòng. Nhà thơ không chê ai cả: học là để mở mang trí óc.", "en": "“Ngu si” is an old word meaning not yet knowing, not yet taught, like a small child just starting school. The poet is not insulting anyone: we learn to open our minds."}
+ ],
  "du": true,
  "video": {
   "src": "video/lensau/kho02.mp4",

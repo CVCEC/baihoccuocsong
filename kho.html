@@ -6,7 +6,7 @@
 <title>Bài học cuộc sống</title>
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
 <link rel="stylesheet" href="css/hinh.css">
-<link rel="stylesheet" href="css/bai.css?v=3">
+<link rel="stylesheet" href="css/bai.css?v=4">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="data/noi-co-ban.js"></script>
 <script src="js/hinh.js"></script>
@@ -185,6 +185,8 @@ function veTrang(B) {
       tho.appendChild(div);
     });
     sec.appendChild(tho);
+    // Chú thích từ cổ ngay dưới khổ thơ (góp ý chuyên môn 01-01-2027): ví dụ "ngu si" = chưa hiểu biết, không phải lời chê
+    (B.chuThich || []).forEach(function (c) { sec.appendChild(C(tao("p", "bh-chu-thich"), "💬 " + c.vi, "💬 " + c.en)); });
     const hang = tao("div", "bh-nut-hang"); const nut = C(tao("button", "ttv-nut"), "▶ Nghe cô Hà đọc thơ", "▶ Listen to cô Hà read"); nut.type = "button";
     hang.appendChild(nut); sec.appendChild(hang);
     sec.appendChild(C(tao("p", "bh-ghi"), NHAN_KHO + " của bài thơ. Mỗi câu thơ có " + soChu + " chữ. Chữ sáng lên theo giọng cô, các bạn đọc theo nhé!", NHAN_KHO_EN + " of the poem. Each line has " + soChu + " words. The words light up with her voice, so read along!"));
