@@ -6,7 +6,7 @@
 <title>Bài học cuộc sống</title>
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
 <link rel="stylesheet" href="css/hinh.css">
-<link rel="stylesheet" href="css/bai.css?v=4">
+<link rel="stylesheet" href="css/bai.css?v=5">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="data/noi-co-ban.js"></script>
 <script src="js/hinh.js"></script>
@@ -381,7 +381,7 @@ function veTrang(B) {
     if (coEn) { nutEn = tao("button", "bh-en", "EN"); nutEn.type = "button"; nutEn.lang = "en"; nutEn.setAttribute("aria-expanded", "false"); nutEn.setAttribute("aria-label", "English explanation"); dau.appendChild(nutEn); }
     sec.appendChild(dau);
     const loi = tao("div", "bh-loi"); CS.tt(loi, "aria-label", "Lời cô giảng", "Lesson transcript"); sec.appendChild(loi);
-    sec.appendChild(C(tao("p", "bh-ghi"), "Chữ sáng theo giọng cô. Chạm vào một đoạn để nghe lại từ chỗ đó.", "The words light up with her voice. Tap a part to listen from there."));
+    sec.appendChild(C(tao("p", "bh-ghi"), "Câu cô đang nói sẽ sáng lên, các đoạn khác mờ đi để các bạn dễ theo dõi. Chạm vào một đoạn để nghe lại từ chỗ đó.", "The sentence she is saying lights up and the other parts fade, so it is easy to follow. Tap a part to listen from there."));
     a.addEventListener("timeupdate", function () { if (a.duration && a.currentTime / a.duration > 0.8) datSao("giang"); });
     function nhayToi(t) {
       const choi = function () { const p = a.play(); if (p && p.catch) p.catch(function () {}); };
@@ -392,16 +392,38 @@ function veTrang(B) {
     const doan = [];
     B.loiGiang.forEach(function (d) {
       const b = tao("button", "bh-doan"); b.type = "button";
-      if (d.tho) d.tho.forEach(function (c) { b.appendChild(CS.vi(tao("span", "tho", c))); }); else b.appendChild(CS.vi(tao("span", "vi", d.vi)));
+      // Góp ý chuyên môn 01-01-2027: lời giảng dài, học sinh dễ mất tập trung → chia đoạn thành từng câu,
+      // câu cô đang nói sáng lên (mốc câu ước theo độ dài chữ giữa hai mốc đoạn), đoạn khác mờ đi khi đang nghe.
+      const cauDoan = [];
+      if (d.tho) d.tho.forEach(function (c) { const sp = CS.vi(tao("span", "tho", c)); b.appendChild(sp); cauDoan.push({ el: sp, n: c.length }); });
+      else {
+        const vi = CS.vi(tao("span", "vi")); b.appendChild(vi);
+        (d.vi.match(/[^.!?…]+(?:[.!?…]+[”"»)]*|$)\s*/g) || [d.vi]).forEach(function (c) { if (!c) return; const sp = tao("span", "cau", c); vi.appendChild(sp); cauDoan.push({ el: sp, n: c.length }); });
+      }
       if (d.en) { const en = tao("span", "en", d.en); en.lang = "en"; b.appendChild(en); }
       b.addEventListener("click", function () { nhayToi(Math.max(0, d.t - 0.3)); });
-      doan.push({ el: b, t: d.t }); loi.appendChild(b);
+      doan.push({ el: b, t: d.t, cau: cauDoan }); loi.appendChild(b);
     });
+    let cauSang = null;
+    function sangCau(k, t) {
+      const d = doan[k]; if (!d || !d.cau.length) return;
+      const ket = k + 1 < doan.length ? doan[k + 1].t : (a.duration || d.t + 30);
+      const tong = d.cau.reduce(function (s, c) { return s + c.n; }, 0) || 1;
+      let bd = d.t, chon = d.cau[0].el;
+      for (let i = 0; i < d.cau.length; i++) { if (t >= bd - 0.1) chon = d.cau[i].el; bd += (ket - d.t) * d.cau[i].n / tong; }
+      if (chon === cauSang) return;
+      if (cauSang) cauSang.classList.remove("noi");
+      cauSang = chon; chon.classList.add("noi");
+    }
+    a.addEventListener("play", function () { loi.classList.add("dang-nghe"); });
+    a.addEventListener("pause", function () { loi.classList.remove("dang-nghe"); });
+    a.addEventListener("ended", function () { loi.classList.remove("dang-nghe"); if (cauSang) { cauSang.classList.remove("noi"); cauSang = null; } });
     let dangSo = -1;
     function capNhat() {
       const t = a.currentTime; let k = -1;
       for (let i = 0; i < doan.length; i++) if (t >= doan[i].t - 0.2) k = i;
       if (a.paused && t === 0) k = -1;
+      if (k >= 0) sangCau(k, t);
       if (k === dangSo) return;
       if (dangSo >= 0) doan[dangSo].el.classList.remove("dang");
       dangSo = k;
